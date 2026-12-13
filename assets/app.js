@@ -1864,6 +1864,14 @@
     }
     var statsbox = el("div", "statsbox"); statsbox.id = "statsbox"; renderStats(cid, ch, statsbox); main.appendChild(statsbox);
     var heat = el("div", "statsbox"); heat.id = "heatmap"; renderHeatmap(cid, ch, heat); main.appendChild(heat);
+    if (ch.guide) {
+      var gd = el("div", "statsbox");
+      gd.innerHTML = '<h3 style="margin:0 0 6px">🧭 ' + esc(ch.guide.title || "本节导学") + '</h3>' +
+        (ch.guide.summary ? '<p style="margin:0 0 8px">' + esc(ch.guide.summary) + '</p>' : '') +
+        (ch.guide.points && ch.guide.points.length ? '<ul style="margin:0 0 8px 20px;padding:0">' + ch.guide.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        (ch.guide.order ? '<p style="margin:0;color:var(--sub);font-size:13px">' + esc(ch.guide.order) + '</p>' : '');
+      main.appendChild(gd);
+    }
 
     // concept slides
     var seen = seenStore(cid);
