@@ -1488,7 +1488,11 @@
     sidebarHandle.title = "拖动调整目录宽度，双击恢复默认";
     aside.parentNode.insertBefore(sidebarHandle, aside.nextSibling);
     initSidebarResize(aside, sidebarHandle);
-    aside.innerHTML = '<div class="ttl">' + esc(ch.title) + '</div><a href="bc.html">← bc01–14 目录</a><a href="index.html">旧版首页</a><a href="learn.html">📚 36章详细目录</a><a href="textbook.html">📚 教材对照表</a><a href="glossary.html">📖 术语表</a><a href="review.html">🔁 今日复习</a><a href="flashcards.html?ch=' + esc(cid) + '">🃏 闪卡</a><a href="diag.html?ch=' + esc(cid) + '">🩺 本章诊断测</a><a href="exam.html?ch=' + esc(cid) + '">📝 本章测试（期末风格）</a><a href="exam.html">📝 全站模拟测验</a>';
+    if (cid.indexOf("t-") === 0) {
+      aside.innerHTML = '<div class="ttl">' + esc(ch.title) + '</div><a href="index.html">← 老师PPT教程目录</a><a href="../index.html">← 生物化学主页</a><a href="#chapter-test">📝 本章自测</a><a href="#chapter-bank">📚 配套题库</a>';
+    } else {
+      aside.innerHTML = '<div class="ttl">' + esc(ch.title) + '</div><a href="bc.html">← bc01–14 目录</a><a href="index.html">旧版首页</a><a href="learn.html">📚 36章详细目录</a><a href="textbook.html">📚 教材对照表</a><a href="glossary.html">📖 术语表</a><a href="review.html">🔁 今日复习</a><a href="flashcards.html?ch=' + esc(cid) + '">🃏 闪卡</a><a href="diag.html?ch=' + esc(cid) + '">🩺 本章诊断测</a><a href="exam.html?ch=' + esc(cid) + '">📝 本章测试（期末风格）</a><a href="exam.html">📝 全站模拟测验</a>';
+    }
     var cn = coreNav(cid, "side"); if (cn) aside.appendChild(cn);
     var findBox = document.createElement("div");
     findBox.style.cssText = "margin:8px 0;padding:8px;border:1px solid #d7e0ea;border-radius:8px;background:#f7fafc";
