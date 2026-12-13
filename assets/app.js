@@ -2925,7 +2925,9 @@
     var M = window.MANIFEST || [];
     M.forEach(function (m) {
       var c = el("div", "card");
-      var s = chapterStats(m.id, window.CHAPTERS[m.id] || { modules: [] });
+      var chForIndex = (window.CHAPTERS || {})[m.id];
+      var s = chapterStats(m.id, chForIndex || { modules: [] });
+      if (!chForIndex) s.slides = m.n_slides || 0;
       c.innerHTML =
         '<div class="row"><h2>' + esc(m.title) + '</h2><span class="badge">' + m.n_slides + " 页 · " + m.n_q + " 题</span></div>" +
         '<p class="topics">' + esc(m.sub2) + "</p>" +
