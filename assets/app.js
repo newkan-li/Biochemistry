@@ -1457,6 +1457,26 @@
     handle.addEventListener("dblclick", function () { apply(DEF); });
   }
 
+  function renderAminoGallery(s) {
+    var box = el("div", "aa-gallery");
+    box.appendChild(el("div", "ag-h", "🧬 " + (s.galleryTitle || "氨基酸结构卡片")));
+    var grid = el("div", "ag-grid");
+    (s.gallery || []).forEach(function (g) {
+      var item = el("button", "ag-item");
+      item.type = "button";
+      var im = document.createElement("img");
+      im.src = g.img; im.loading = "lazy"; im.alt = g.name + " " + g.code;
+      item.appendChild(im);
+      var cap = el("div", "ag-cap");
+      cap.innerHTML = '<b>' + esc(g.name) + '</b><span>' + esc(g.code) + ' · ' + esc(g.one || "") + '</span><small>' + esc(g.r || "") + '</small>';
+      item.appendChild(cap);
+      item.onclick = function () { document.getElementById("lbimg").src = g.img; document.getElementById("lightbox").classList.add("on"); };
+      grid.appendChild(item);
+    });
+    box.appendChild(grid);
+    return box;
+  }
+
   function renderChapter(cid) {
     var ch = window.CHAPTERS[cid];
     if (!ch) { document.getElementById("main").innerHTML = "<p>数据未加载。</p>"; return; }
@@ -1884,6 +1904,7 @@
         textwrap.appendChild(el("div", "notes", esc(s.notes)));
         body.appendChild(textwrap);
         card.appendChild(body);
+        if (Array.isArray(s.gallery) && s.gallery.length) card.appendChild(renderAminoGallery(s));
         if (s.points && s.points.length) {
           var pb = el("div", "points");
           pb.innerHTML = '<div class="pt-h">📌 本页掌握知识点</div><ul>' +
