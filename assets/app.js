@@ -1853,6 +1853,11 @@
     exBtn.href = "exam.html?ch=" + encodeURIComponent(cid);
     exBtn.style.cssText = "width:auto;display:inline-block;margin:6px 0 6px 8px;text-decoration:none;background:#8a3a30;border-color:#8a3a30";
     main.appendChild(exBtn);
+    if (Array.isArray(ch.aminoGallery) && ch.aminoGallery.length) {
+      var topg = renderAminoGallery({ gallery: ch.aminoGallery, galleryTitle: ch.aminoGalleryTitle || "20种氨基酸结构图鉴" });
+      topg.id = "aa-gallery-top";
+      main.appendChild(topg);
+    }
     var statsbox = el("div", "statsbox"); statsbox.id = "statsbox"; renderStats(cid, ch, statsbox); main.appendChild(statsbox);
     var heat = el("div", "statsbox"); heat.id = "heatmap"; renderHeatmap(cid, ch, heat); main.appendChild(heat);
 
