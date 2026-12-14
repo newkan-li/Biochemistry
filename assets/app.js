@@ -662,6 +662,12 @@
       if (q.e) answerHTML += '<div class="q-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e) + "</div></div>";
     }
     box.appendChild(el("p", "qq", title + pptJump(cid, q)));
+    if (q.guide || q.formula) {
+      var gd = el("details", "cp-guide");
+      gd.open = true;
+      gd.innerHTML = "<summary>📖 解题所需知识 / 公式</summary><div class='cp-guidebody'>" + (q.guide ? fmtAns(q.guide) : "") + (q.formula ? "<div style='margin-top:6px'><b>公式/关系式：</b><br>" + fmtAns(q.formula) + "</div>" : "") + "</div>";
+      box.appendChild(gd);
+    }
     if (q.img) { var qimg = el("img", "q-img"); qimg.src = q.img; qimg.alt = "题目配图"; qimg.loading = "lazy"; box.appendChild(qimg); }
     var ta = el("textarea", "ta");
     ta.placeholder = (kind === "term")
