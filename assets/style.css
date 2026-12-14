@@ -675,3 +675,27 @@ body.resizing-sidebar *{cursor:col-resize!important}
 .voice-status{font-size:12px;color:var(--sub)}
 html[data-theme="dark"] .voicebtn{background:#1d3140;border-color:#33536b;color:#9ed0f0}
 html[data-theme="dark"] .voicebtn.on{background:#3a2220;border-color:#7c3a32;color:#ffb4a8}
+
+/* 老师PPT：本页掌握知识点 / 对应bc题 默认折叠 */
+.slide-fold{margin-top:10px;border-radius:10px;border:1px solid #f0d9a8;background:#fff8e8;padding:0;overflow:hidden}
+.slide-fold>summary{cursor:pointer;list-style:none;font-weight:700;font-size:13px;color:#9a6b00;padding:9px 12px;display:flex;align-items:center;gap:6px}
+.slide-fold>summary::-webkit-details-marker{display:none}
+.slide-fold>summary::before{content:"▸";color:#9a6b00;font-weight:700}
+.slide-fold[open]>summary::before{content:"▾"}
+.slide-fold[open]>summary{border-bottom:1px solid #f0d9a8}
+.points-fold>ul{margin:0;padding:8px 12px 10px 30px}
+.points-fold li{font-size:12.5px;color:#5a4a1a;margin:2px 0;line-height:1.55}
+.bcquiz-fold{margin:12px 0;background:#fff;border-color:#d5e1ec}
+.bcquiz-fold>summary{color:#1f5c8b;font-size:14px}
+.bcquiz-fold>summary::before{color:#1f5c8b}
+.bcquiz-fold[open]>summary{border-bottom-color:#d5e1ec}
+.bcquiz-body{padding:0 12px 10px}
+html[data-theme="sepia"] .points-fold{background:#f6ecd2;border-color:#e6d3a3}
+html[data-theme="sepia"] .points-fold>summary,html[data-theme="sepia"] .points-fold li{color:#6b4f24}
+html[data-theme="dark"] .points-fold{background:#2a2618;border-color:#4a4326}
+html[data-theme="dark"] .points-fold>summary{color:#e0c060}
+html[data-theme="dark"] .points-fold>summary::before{color:#e0c060}
+html[data-theme="dark"] .points-fold li{color:#d8cfa8}
+html[data-theme="dark"] .bcquiz-fold{background:#1b2531;border-color:#2c3a4a}
+html[data-theme="dark"] .bcquiz-fold>summary{color:#a8c6e0}
+html[data-theme="dark"] .bcquiz-fold>summary::before{color:#a8c6e0}

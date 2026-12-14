@@ -1365,14 +1365,24 @@
   }
 
   function renderQuizSet(cid, quiz, title) {
+    var isBcQuiz = /对应\s*bc/i.test(String(title || ""));
+    var body = el("div", isBcQuiz ? "bcquiz-body" : "quizset-inner");
+    body.appendChild(el("div", "hint", "选择或填空后立即判分；答错自动进入错题本，可再做一次。"));
+    quiz.forEach(function (q, i) {
+      if (q.kind === "fill") body.appendChild(renderFill(cid, q, i + 1));
+      else if (q.kind === "short") body.appendChild(renderSelf(cid, q, i + 1, "short"));
+      else body.appendChild(renderMCQ(cid, q, i + 1));
+    });
+    if (isBcQuiz) {
+      var fold = el("details", "slide-fold bcquiz-fold");
+      fold.open = false;
+      fold.appendChild(el("summary", "", esc(title || "🧩 对应 bc 题")));
+      fold.appendChild(body);
+      return fold;
+    }
     var box = el("div", "quizset");
     box.appendChild(el("div", "qz-h", title || "🎯 课堂自测（网页互动）"));
-    box.appendChild(el("div", "hint", "选择或填空后立即判分；答错自动进入错题本，可再做一次。"));
-    quiz.forEach(function (q, i) {
-      if (q.kind === "fill") box.appendChild(renderFill(cid, q, i + 1));
-      else if (q.kind === "short") box.appendChild(renderSelf(cid, q, i + 1, "short"));
-      else box.appendChild(renderMCQ(cid, q, i + 1));
-    });
+    box.appendChild(body);
     return box;
   }
 
@@ -2034,8 +2044,9 @@
         card.appendChild(body);
         if (Array.isArray(s.gallery) && s.gallery.length) card.appendChild(renderAminoGallery(s));
         if (s.points && s.points.length) {
-          var pb = el("div", "points");
-          pb.innerHTML = '<div class="pt-h">📌 本页掌握知识点</div><ul>' +
+          var pb = el("details", "slide-fold points-fold");
+          pb.open = false;
+          pb.innerHTML = '<summary>📌 本页掌握知识点</summary><ul>' +
             s.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>";
           card.appendChild(pb);
         }
