@@ -1552,6 +1552,38 @@
     return box;
   }
 
+  function renderBcMastery(ch) {
+    if (!ch || !ch.bcRefs || !ch.bcRefs.length) return null;
+    var sec = el("div", "statsbox");
+    sec.appendChild(el("h3", "", "📊 对应 bc 章节掌握度（本机记录）"));
+    var note = el("p", "hint", "这里读取你在 bc01–14 对应章节的阅读/答题记录；老师PPT页面的记录单独统计。");
+    sec.appendChild(note);
+    var grid = el("div", "");
+    grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:8px";
+    ch.bcRefs.forEach(function (r) {
+      var seen = jget(skey(r.id, "seen"), {}) || {};
+      var seenN = Object.keys(seen).filter(function (k) { return seen[k]; }).length;
+      var ok = 0, miss = 0, done = 0;
+      ["mcq", "judge", "fill", "self"].forEach(function (k) {
+        var st = jget(skey(r.id, k), {}) || {};
+        Object.keys(st).forEach(function (q) {
+          var x = st[q] || {}; if (x.last != null || x.state || x.ok) done++;
+          ok += x.ok || 0; miss += x.miss || 0;
+        });
+      });
+      var rate = (ok + miss) ? Math.round(ok * 100 / (ok + miss)) : null;
+      var pct = r.slides ? Math.round(seenN * 100 / r.slides) : 0;
+      var card = el("div", "");
+      card.style.cssText = "border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)";
+      card.innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b><a href="../' + r.id + '.html" style="color:var(--blue)">' + esc(r.id + " · " + r.title) + '</a></b><span style="font-size:11px;color:var(--sub)">' + esc(r.slides + "页 / " + r.q + "题") + '</span></div>' +
+        '<div class="prog" style="margin:8px 0 4px"><i style="width:' + pct + '%"></i></div>' +
+        '<div style="font-size:12px;color:var(--sub);line-height:1.6">概念已读 ' + seenN + "/" + r.slides + ' ｜ 已作答 ' + done + "/" + r.q + ' ｜ 正确率 ' + (rate == null ? "—" : rate + "%") + '</div>' +
+        '<a href="../' + r.id + '.html" style="font-size:12px">去 bc 对应章节补学 →</a>';
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid); return sec;
+  }
+
   function renderChapter(cid) {
     var ch = window.CHAPTERS[cid];
     if (!ch) { document.getElementById("main").innerHTML = "<p>数据未加载。</p>"; return; }
@@ -1939,6 +1971,10 @@
     }
     var statsbox = el("div", "statsbox"); statsbox.id = "statsbox"; renderStats(cid, ch, statsbox); main.appendChild(statsbox);
     var heat = el("div", "statsbox"); heat.id = "heatmap"; renderHeatmap(cid, ch, heat); main.appendChild(heat);
+    if (ch.bcRefs && ch.bcRefs.length) {
+      var bcm = renderBcMastery(ch);
+      if (bcm) main.appendChild(bcm);
+    }
     if (ch.guide) {
       var gd = el("div", "statsbox");
       gd.innerHTML = '<h3 style="margin:0 0 6px">🧭 ' + esc(ch.guide.title || "本节导学") + '</h3>' +
