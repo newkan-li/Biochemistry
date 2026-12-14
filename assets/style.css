@@ -666,3 +666,12 @@ body.resizing-sidebar *{cursor:col-resize!important}
 .aa-gallery .ag-cap{display:flex;flex-direction:column;gap:2px;line-height:1.25}
 .aa-gallery .ag-cap b{font-size:14px}.aa-gallery .ag-cap span{font-size:12.5px;color:var(--sub)}.aa-gallery .ag-cap small{font-size:11px;color:var(--sub);word-break:break-word}
 @media(max-width:520px){.aa-gallery .ag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aa-gallery .ag-item img{height:170px;max-width:100%}}
+
+/* 语音输入（Mac Safari/Chrome） */
+.voicebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.voicebtn{width:auto!important;margin:0!important;padding:5px 12px;border:1px solid #b9d7ea;border-radius:999px;background:#eef7fd;color:#1f5c8b;font:inherit;font-size:13px;cursor:pointer}
+.voicebtn:hover{background:#e1f1fb}.voicebtn.on{background:#fef3f2;border-color:#f0b7b0;color:#b42318}
+.voicebtn:disabled{opacity:.55;cursor:not-allowed}
+.voice-status{font-size:12px;color:var(--sub)}
+html[data-theme="dark"] .voicebtn{background:#1d3140;border-color:#33536b;color:#9ed0f0}
+html[data-theme="dark"] .voicebtn.on{background:#3a2220;border-color:#7c3a32;color:#ffb4a8}

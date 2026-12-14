@@ -201,6 +201,74 @@
     });
     return out.join("");
   }
+  function attachVoice(cid, target, opts) {
+    opts = opts || {};
+    var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var bar = el("div", "voicebar");
+    var btn = el("button", "voicebtn", "🎤 语音输入");
+    var status = el("span", "voice-status", "");
+    btn.type = "button";
+    bar.appendChild(btn); bar.appendChild(status);
+    if (!R) {
+      btn.disabled = true;
+      btn.title = "当前浏览器不支持语音识别，请用 Mac 上的 Safari 或 Chrome";
+      status.textContent = "请用 Safari / Chrome";
+      return bar;
+    }
+    var rec = null, listening = false, base = "", finalText = "";
+    function setUI(on, msg) {
+      listening = on;
+      btn.textContent = on ? "■ 停止听写" : "🎤 语音输入";
+      btn.classList.toggle("on", on);
+      status.textContent = msg || "";
+    }
+    function commit(text) {
+      var add = String(text || "").trim();
+      if (!add) return;
+      var sep = base && /[\n\s]$/.test(base) ? "" : " ";
+      target.value = base + (base ? sep : "") + add;
+      target.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    btn.onclick = function () {
+      if (listening) { try { rec.stop(); } catch (e) {} return; }
+      if (!window.isSecureContext) { setUI(false, "请用 https 或 localhost 打开"); return; }
+      if (window.__molVoice && window.__molVoice !== rec) { try { window.__molVoice.stop(); } catch (e) {} }
+      if (window.__molVoiceOwner && window.__molVoiceOwner !== btn) { try { window.__molVoiceOwner.click(); } catch (e) {} }
+      rec = new R();
+      rec.lang = opts.lang || "zh-CN";
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      base = String(target.value || "");
+      finalText = "";
+      rec.onstart = function () { window.__molVoice = rec; window.__molVoiceOwner = btn; setUI(true, "听写中… 再点一次停止"); };
+      rec.onresult = function (e) {
+        var interim = "";
+        for (var i = e.resultIndex; i < e.results.length; i++) {
+          var tr = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += tr; else interim += tr;
+        }
+        var text = finalText + interim;
+        if (text) {
+          var sep = base && /[\n\s]$/.test(base) ? "" : " ";
+          target.value = base + (base ? sep : "") + text;
+          target.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      };
+      rec.onerror = function (e) {
+        var m = { "not-allowed": "麦克风权限被拒绝，请在浏览器/系统设置中允许", "no-speech": "没有识别到语音，请再说一次", "audio-capture": "未找到麦克风", "network": "语音服务网络错误", "aborted": "已停止" };
+        setUI(false, m[e.error] || ("语音识别失败：" + e.error));
+      };
+      rec.onend = function () {
+        if (finalText) commit(finalText);
+        window.__molVoice = null; window.__molVoiceOwner = null;
+        setUI(false, finalText ? "已完成" : "");
+      };
+      try { rec.start(); } catch (e) { setUI(false, "无法启动语音识别，请重试"); }
+    };
+    return bar;
+  }
+
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function chNames() { var m = {}; (window.MANIFEST || []).forEach(function (x) { m[x.id] = x.title; }); return m; }
 
@@ -545,7 +613,7 @@
   function renderFill(cid, q, idx) {
     var box = el("div", "q"); box.id = "q_" + q.id;
     box.appendChild(el("p", "qq", "第 " + idx + " 题 " + esc(cleanOCR(q.q)) + pptJump(cid, q)));
-    var inp = el("input", "ans"); inp.placeholder = "输入答案（多个空用逗号分隔）"; box.appendChild(inp);
+    var inp = el("input", "ans"); inp.placeholder = "输入答案（多个空用逗号分隔）"; box.appendChild(inp); box.appendChild(attachVoice(cid, inp));
     var bar = el("div", "self");
     var bChk = el("button", "ok", "检查"), bShow = el("button", "", "显示答案");
     bar.appendChild(bChk); bar.appendChild(bShow); box.appendChild(bar);
@@ -603,6 +671,7 @@
     ta.value = textStore(cid)[q.id] || "";
     ta.addEventListener("input", function () { saveText(cid, q.id, ta.value); });
     box.appendChild(ta);
+    box.appendChild(attachVoice(cid, ta));
     var tbar = el("div", "self");
     var bClr = el("button", "", "清空输入");
     bClr.onclick = function () { if (confirm("清空已输入的答案？")) { ta.value = ""; saveText(cid, q.id, ""); } };
@@ -1038,8 +1107,8 @@
       box.appendChild(el("div", "cp-q", esc(cleanOCR(q.q || "请复述本页核心知识点。"))));
       var inp0 = el("textarea", "cp-in");
       inp0.rows = 4;
-      inp0.placeholder = "先自己写答案/公式，再点“显示参考答案”核对";
-      box.appendChild(inp0);
+      inp0.placeholder = "先自己写答案/公式，也可以点语音输入";
+      box.appendChild(inp0); box.appendChild(attachVoice(cid, inp0));
       var showB = el("button", "cp-opt", "显示参考答案");
       showB.onclick = function () {
         fb.innerHTML = '<div class="cp-ans"><b>参考答案</b>：<div class="anspts">' + fmtAns(q.a || "本页为过渡页，无文字要点。") + "</div>" + (q.e ? '<div class="cp-exp"><b>解析</b><div class="exp-lines">'+fmtExp(q.e)+'</div></div>' : '') + '</div>';
@@ -1064,12 +1133,12 @@
       box.appendChild(o2);
     } else {
       box.appendChild(el("div", "cp-q", esc(cleanOCR(q.q))));
-      var inp = el("input", "cp-in"); inp.placeholder = "输入答案（可留空，直接看答案）"; box._fillInput = inp;
+      var inp = el("input", "cp-in"); inp.placeholder = "输入答案（可留空，直接看答案）"; box._fillInput = inp; box.appendChild(inp); box.appendChild(attachVoice(cid, inp));
       var bc = el("button", "cp-opt", "检查"); bc.onclick = function () { grade(fuzzyMatch(q.a, inp.value)); };
       var bs = el("button", "cp-opt", "查看答案解析"); bs.onclick = function () {
         fb.innerHTML = '<div class="cp-ans"><b>答案：</b>' + esc(answerText()) + (q.e ? '<div class="cp-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e) + '</div></div>' : '') + '</div>';
       };
-      box.appendChild(inp); box.appendChild(bc); box.appendChild(bs);
+      box.appendChild(bc); box.appendChild(bs);
     }
     box.appendChild(fb);
     return box;
