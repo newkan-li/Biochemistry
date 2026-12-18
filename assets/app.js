@@ -12,6 +12,7 @@
     ["other", "其他"]
   ];
   var PREFIX = "biochem_";
+  var CHAPTER_TEST_MODE = false;
 
   /* ---------- storage ---------- */
   function jget(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
@@ -506,6 +507,48 @@
     return ' <a class="ppt-jump" href="ppt.html?ch=' + encodeURIComponent(cid) + "&slide=" + (si + 1) + "&back=" + encodeURIComponent(cid) + '" target="_blank" rel="noopener">📽 对应PPT</a>';
   }
   /* ================= MCQ ================= */
+  function questionMethod(q, kind) {
+    var stem = String((q && (q.q || q.term)) || "");
+    var p = [];
+    if (kind === "mcq") {
+      p.push("①圈出题干限定词，明确问“正确/错误/不属于/多选”；②定位对应概念或公式；③逐项判断，先排除明显错误；④多选要逐项核对，全部选好再提交。");
+      if (/多选/.test(stem)) p.push("本题是多选：每个选项独立判断，漏选/多选都算错。");
+      if (/错误|不正确|不属于|不包括/.test(stem)) p.push("本题为反向选择：先找正确表述，再选不符合的。");
+    } else if (kind === "judge") {
+      p.push("①找题干主谓和绝对词（都、只、一定等）；②对应定义/条件/因果；③尝试举反例或核对前提；④判断对错并说明依据。");
+    } else if (kind === "fill") {
+      p.push("①看空格前后限定词和单位；②回忆对应术语、公式或数值；③按空格顺序写规范答案；④检查多空、单位、拼写。");
+    } else if (kind === "term") {
+      p.push("①先下定义（属+种差）；②写组成/结构/关键特征；③写功能/意义/例子；④关键词分点，避免只写一句话。");
+    } else if (kind === "short") {
+      p.push("①审题，明确问“是什么/为什么/比较/意义”；②列答题提纲；③分点写“定义—机制—例子/意义”；④最后用一句话总结。");
+    } else {
+      p.push("①写已知/所求（含单位）；②选原理/公式；③分步推导或代入；④检查单位/数量级/条件；⑤写结论。");
+    }
+    if (q && (q.guide || q.formula)) p.push("先使用题干的“解题所需数据/公式”补齐条件。");
+    if (q && q.formula) p.push("注意公式适用条件和单位统一。");
+    return p.join(" ");
+  }
+  function renderMethodBlock(q, kind) {
+    if (!CHAPTER_TEST_MODE) return null;
+    var d = el("div", "q-method");
+    d.innerHTML = "<b>🧭 解题方法：</b>" + esc(questionMethod(q, kind));
+    return d;
+  }
+  function typePlanText(kind) {
+    if (kind === "mcq") return "先读题干限定词（多选/不正确/生理条件等）→定位知识点→逐项判断/排除→多选逐项核实后提交→用解析查漏。";
+    if (kind === "judge") return "找主谓和绝对词→对应定义/条件→想反例→判断对错并说明依据。";
+    if (kind === "fill") return "看空格前后限定词/单位→回忆术语/公式/数值→按空顺序写→检查拼写/多空/单位。";
+    if (kind === "term") return "定义（属+种差）+组成/结构/特征+功能/意义+例子；关键词分点。";
+    if (kind === "short") return "审题列提纲→分点答“定义/机制/比较/例子/意义”→关键词踩分→总结。";
+    return "已知/所求→原理/公式→分步推导/代入→检查单位/条件→结论；论述题用“总—分—总”。";
+  }
+  function addTypePlan(box, kind) {
+    if (!CHAPTER_TEST_MODE) return;
+    var d = el("div", "type-plan");
+    d.innerHTML = "<b>标准解题方案：</b>" + esc(typePlanText(kind));
+    box.appendChild(d);
+  }
   function mcqAnswerLetters(q) {
     var raw = String((q && q.a) || "").trim().toUpperCase();
     var letters = raw.replace(/[^A-F]/g, "").split("").filter(function (x, i, a) { return x && a.indexOf(x) === i; });
@@ -528,6 +571,7 @@
         (q.formula ? '<div class="q-formula"><b>公式：</b>' + fmtAns(q.formula) + "</div>" : "") + "</div>";
       box.appendChild(gd);
     }
+    var mb0 = renderMethodBlock(q, "mcq"); if (mb0) box.appendChild(mb0);
     var opts = el("div", "mcq");
     q.o.forEach(function (o) {
       var letter = o.trim().charAt(0);
@@ -686,6 +730,7 @@
   function renderJudge(cid, q, idx) {
     var box = el("div", "q"); box.id = "q_" + q.id;
     box.appendChild(el("p", "qq", "第 " + idx + " 题（判断对错） " + esc(cleanOCR(q.q)) + pptJump(cid, q)));
+    var mbj = renderMethodBlock(q, "judge"); if (mbj) box.appendChild(mbj);
     var opts = el("div", "mcq");
     ["对", "错"].forEach(function (v) {
       var b = el("button", "mopt", v); b.dataset.l = v;
@@ -744,6 +789,7 @@
   function renderFill(cid, q, idx) {
     var box = el("div", "q"); box.id = "q_" + q.id;
     box.appendChild(el("p", "qq", "第 " + idx + " 题 " + esc(cleanOCR(q.q)) + pptJump(cid, q)));
+    var mbf = renderMethodBlock(q, "fill"); if (mbf) box.appendChild(mbf);
     var inp = el("input", "ans"); inp.placeholder = "输入答案（多个空用逗号分隔）"; box.appendChild(inp); box.appendChild(attachVoice(cid, inp));
     var bar = el("div", "self");
     var bChk = el("button", "ok", "检查"), bShow = el("button", "", "显示答案");
@@ -811,6 +857,7 @@
       gd.innerHTML = "<summary>📖 解题所需知识 / 公式</summary><div class='cp-guidebody'>" + (q.guide ? fmtAns(q.guide) : "") + (q.formula ? "<div style='margin-top:6px'><b>公式/关系式：</b><br>" + fmtAns(q.formula) + "</div>" : "") + "</div>";
       box.appendChild(gd);
     }
+    var mbs = renderMethodBlock(q, kind); if (mbs) box.appendChild(mbs);
     if (q.img) { var qimg = el("img", "q-img"); qimg.src = q.img; qimg.alt = "题目配图"; qimg.loading = "lazy"; box.appendChild(qimg); }
     var ta = el("textarea", "ta");
     ta.placeholder = (kind === "term")
@@ -1585,20 +1632,23 @@
     var isTeacherTest = cid.indexOf("t-") === 0;
     sec.appendChild(el("h2", "", "📝 本章章节测试" + (isTeacherTest ? "（老师PPT重点 · 按题型分类）" : "（原书课后题优先）")));
     sec.appendChild(el("p", "hint", isTeacherTest ? "按老师PPT本章重点出题，覆盖选择、判断、填空、名词解释、简答、论述/推导；共 " + total + " 题。" : "第一部分为朱圣庚第4版本章课后题；客观题用于补充检测。共 " + total + " 题。"));
+    var prevChapterTestMode = CHAPTER_TEST_MODE;
+    CHAPTER_TEST_MODE = isTeacherTest;
     sec.appendChild(el("p", "hint", "PPT按钮仅在已确认对应页码的题显示；未确认题目不显示按钮，避免跳到章节标题页或导读页。"));
     var box = el("details", "test-wrap"); box.open = false;
     box.appendChild(el("summary", "", "展开本章测试（" + total + " 题）"));
     function head(t) { return el("h3", "", t); }
     var no = 0;
     function hn(t) { return head(["一","二","三","四","五","六","七","八"][no++] + "、" + t); }
-    function addShort() { if (counts.short) { box.appendChild(hn(isTeacherTest ? "简答题" : "原书课后题（简答/计算）")); ch.short.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "short")); }); } }
-    function addMcq() { if (counts.mcq) { box.appendChild(hn(isTeacherTest ? "选择题（单选点选即时判分；多选选好后提交）" : "补充选择题（单选点选即时判分；多选选好后提交）")); ch.mcq.forEach(function (q, i) { box.appendChild(renderMCQ(cid, q, i + 1)); }); } }
-    function addJudge() { if (counts.judge) { box.appendChild(hn(isTeacherTest ? "判断题" : "补充判断题")); ch.judge.forEach(function (q, i) { box.appendChild(renderJudge(cid, q, i + 1)); }); } }
-    function addFill() { if (counts.fill) { box.appendChild(hn(isTeacherTest ? "填空题" : "补充填空题")); ch.fill.forEach(function (q, i) { box.appendChild(renderFill(cid, q, i + 1)); }); } }
-    function addTerm() { if (counts.term) { box.appendChild(hn(isTeacherTest ? "名词解释（自评）" : "名词解释（自评）")); ch.term.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "term")); }); } }
-    function addCalc() { if (counts.calc) { box.appendChild(hn(isTeacherTest ? "论述 / 推导 / 计算题（自评）" : "补充论述/计算题（自评）")); ch.calc.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "calc")); }); } }
+    function addShort() { if (counts.short) { box.appendChild(hn(isTeacherTest ? "简答题" : "原书课后题（简答/计算）")); addTypePlan(box, "short"); ch.short.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "short")); }); } }
+    function addMcq() { if (counts.mcq) { box.appendChild(hn(isTeacherTest ? "选择题（单选点选即时判分；多选选好后提交）" : "补充选择题（单选点选即时判分；多选选好后提交）")); addTypePlan(box, "mcq"); ch.mcq.forEach(function (q, i) { box.appendChild(renderMCQ(cid, q, i + 1)); }); } }
+    function addJudge() { if (counts.judge) { box.appendChild(hn(isTeacherTest ? "判断题" : "补充判断题")); addTypePlan(box, "judge"); ch.judge.forEach(function (q, i) { box.appendChild(renderJudge(cid, q, i + 1)); }); } }
+    function addFill() { if (counts.fill) { box.appendChild(hn(isTeacherTest ? "填空题" : "补充填空题")); addTypePlan(box, "fill"); ch.fill.forEach(function (q, i) { box.appendChild(renderFill(cid, q, i + 1)); }); } }
+    function addTerm() { if (counts.term) { box.appendChild(hn(isTeacherTest ? "名词解释（自评）" : "名词解释（自评）")); addTypePlan(box, "term"); ch.term.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "term")); }); } }
+    function addCalc() { if (counts.calc) { box.appendChild(hn(isTeacherTest ? "论述 / 推导 / 计算题（自评）" : "补充论述/计算题（自评）")); addTypePlan(box, "calc"); ch.calc.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "calc")); }); } }
     if (isTeacherTest) { addMcq(); addJudge(); addFill(); addTerm(); addShort(); addCalc(); }
     else { addShort(); addMcq(); addJudge(); addFill(); addTerm(); addCalc(); }
+    CHAPTER_TEST_MODE = prevChapterTestMode;
     sec.appendChild(box);
     var bar = el("div", "navbtns");
     var gb = el("button", "navbtn", "📋 本章测试交卷判分"); gb.onclick = function () { mGradeAll(cid); }; bar.appendChild(gb);
