@@ -507,46 +507,29 @@
     return ' <a class="ppt-jump" href="ppt.html?ch=' + encodeURIComponent(cid) + "&slide=" + (si + 1) + "&back=" + encodeURIComponent(cid) + '" target="_blank" rel="noopener">📽 对应PPT</a>';
   }
   /* ================= MCQ ================= */
-  function questionMethod(q, kind) {
-    var stem = String((q && (q.q || q.term)) || "");
-    var p = [];
-    if (kind === "mcq") {
-      p.push("①圈出题干限定词，明确问“正确/错误/不属于/多选”；②定位对应概念或公式；③逐项判断，先排除明显错误；④多选要逐项核对，全部选好再提交。");
-      if (/多选/.test(stem)) p.push("本题是多选：每个选项独立判断，漏选/多选都算错。");
-      if (/错误|不正确|不属于|不包括/.test(stem)) p.push("本题为反向选择：先找正确表述，再选不符合的。");
-    } else if (kind === "judge") {
-      p.push("①找题干主谓和绝对词（都、只、一定等）；②对应定义/条件/因果；③尝试举反例或核对前提；④判断对错并说明依据。");
-    } else if (kind === "fill") {
-      p.push("①看空格前后限定词和单位；②回忆对应术语、公式或数值；③按空格顺序写规范答案；④检查多空、单位、拼写。");
-    } else if (kind === "term") {
-      p.push("①先下定义（属+种差）；②写组成/结构/关键特征；③写功能/意义/例子；④关键词分点，避免只写一句话。");
-    } else if (kind === "short") {
-      p.push("①审题，明确问“是什么/为什么/比较/意义”；②列答题提纲；③分点写“定义—机制—例子/意义”；④最后用一句话总结。");
-    } else {
-      p.push("①写已知/所求（含单位）；②选原理/公式；③分步推导或代入；④检查单位/数量级/条件；⑤写结论。");
-    }
-    if (q && (q.guide || q.formula)) p.push("先使用题干的“解题所需数据/公式”补齐条件。");
-    if (q && q.formula) p.push("注意公式适用条件和单位统一。");
-    return p.join(" ");
+  function questionKnowledge(q, kind) {
+    var t = (kind === "term") ? ((q && (q.def || q.a)) || "") : ((q && (q.e || q.guide || q.def)) || "");
+    t = String(t).replace(/\s+/g, " ").trim();
+    return t || "本题考查本页核心概念，请结合PPT讲解理解定义、条件、结构和应用。";
   }
   function renderMethodBlock(q, kind) {
     if (!CHAPTER_TEST_MODE) return null;
     var d = el("div", "q-method");
-    d.innerHTML = "<b>🧭 解题方法：</b>" + esc(questionMethod(q, kind));
+    d.innerHTML = "<b>🎯 本题考查知识点（学懂再做）：</b>" + esc(questionKnowledge(q, kind));
     return d;
   }
   function typePlanText(kind) {
-    if (kind === "mcq") return "先读题干限定词（多选/不正确/生理条件等）→定位知识点→逐项判断/排除→多选逐项核实后提交→用解析查漏。";
-    if (kind === "judge") return "找主谓和绝对词→对应定义/条件→想反例→判断对错并说明依据。";
-    if (kind === "fill") return "看空格前后限定词/单位→回忆术语/公式/数值→按空顺序写→检查拼写/多空/单位。";
-    if (kind === "term") return "定义（属+种差）+组成/结构/特征+功能/意义+例子；关键词分点。";
-    if (kind === "short") return "审题列提纲→分点答“定义/机制/比较/例子/意义”→关键词踩分→总结。";
-    return "已知/所求→原理/公式→分步推导/代入→检查单位/条件→结论；论述题用“总—分—总”。";
+    if (kind === "mcq") return "考查本章核心概念、分类、结构/机制、条件与计算结果的辨析。学习要求：能区分易混概念（如Km与Vmax、T态与R态、pI与pKa、协同与抑制），能说清每个选项对/错的原因，而不是只记答案。";
+    if (kind === "judge") return "考查对定义、条件、因果关系和例外情况的准确理解，尤其注意“都、只、一定、不变”等绝对化表述。学习要求：不仅判断对错，还能指出错误表述错在哪里、需要加什么条件才正确。";
+    if (kind === "fill") return "考查术语、数值、顺序、公式和关键结构的准确记忆与规范书写。学习要求：写规范全称/缩写、单位、顺序和关键词，不能只写模糊意思；多空题要逐空核对。";
+    if (kind === "term") return "考查核心概念的定义、组成/结构、关键特征、功能/意义。学习要求：按“定义（属+种差）+组成/结构+功能/意义/例子”组织答案，踩准关键词。";
+    if (kind === "short") return "考查机制、比较、因果链和分点表达能力。学习要求：先搭框架，再按“定义/机制—要点—例子/意义”分点作答，能用自己的话解释“为什么”，而不是背结论。";
+    return "考查综合运用公式、实验/机制证据、分步推导和结论表达的能力。学习要求：写清已知/所求、原理/公式、推导步骤、单位/条件和结论；论述题要有“总—分—总”逻辑。";
   }
   function addTypePlan(box, kind) {
     if (!CHAPTER_TEST_MODE) return;
     var d = el("div", "type-plan");
-    d.innerHTML = "<b>标准解题方案：</b>" + esc(typePlanText(kind));
+    d.innerHTML = "<b>📚 本类题考查的知识点与学习要求：</b>" + esc(typePlanText(kind));
     box.appendChild(d);
   }
   function mcqAnswerLetters(q) {
