@@ -563,7 +563,41 @@
     box.appendChild(res);
     var cb = causeBox(cid, q.id); box.appendChild(cb);
     box._cause = cb; box._res = res;
+    restoreMCQView(cid, q, box);
     return box;
+  }
+  function restoreMCQView(cid, q, box) {
+    var rec = mcqStore(cid)[q.id];
+    if (!rec || rec.last == null || rec.last === "") return;
+    var multi = mcqIsMulti(q);
+    var chosen = String(rec.last);
+    var correctArr = multi ? mcqLetterList(q) : [String(q.a).trim()];
+    var chosenArr = multi ? chosen.split("").filter(Boolean).sort() : [chosen];
+    var ok = multi ? (chosenArr.length === correctArr.length && chosenArr.every(function (x, i) { return x === correctArr[i]; })) : (chosen === correctArr[0]);
+    Array.prototype.forEach.call(box.querySelectorAll(".mopt"), function (b) {
+      b.classList.remove("right", "wrong", "sel");
+      if (correctArr.indexOf(b.dataset.l) >= 0) b.classList.add("right");
+      if (chosenArr.indexOf(b.dataset.l) >= 0 && correctArr.indexOf(b.dataset.l) < 0) b.classList.add("wrong");
+      if (chosenArr.indexOf(b.dataset.l) >= 0) b.classList.add("sel");
+    });
+    var res = box._res; res.style.display = "block";
+    var mh = '<div class="hint restore-hint">已恢复上次作答：你选了 ' + esc(chosen) + "</div>" +
+      (ok ? '<span class="ok">✔ 正确</span>' : '<span class="no">✘ 错误</span>（正确答案：<b>' + esc(multi ? correctArr.join("、") : correctArr[0]) + "</b>）") +
+      '<div class="q-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e || "") + "</div></div>";
+    if (q.oe && q.oe.length) {
+      mh += '<div class="q-oe"><b>选项解析</b><ul>' + q.oe.map(function (x, i) {
+        return "<li><b>" + String(q.o && q.o[i] ? q.o[i] : "").trim().charAt(0) + "</b>：" + esc(x) + "</li>";
+      }).join("") + "</ul></div>";
+    }
+    res.innerHTML = mh;
+    var rbtn = el("button", "cp-opt", "再做一次");
+    rbtn.onclick = function () {
+      Array.prototype.forEach.call(box.querySelectorAll(".mopt"), function (b) { b.classList.remove("sel", "right", "wrong"); b.setAttribute("aria-pressed", "false"); });
+      res.style.display = "none"; res.innerHTML = "";
+      box._cause.style.display = "none";
+    };
+    res.appendChild(rbtn);
+    box._cause.style.display = ok ? "none" : "flex";
   }
   function gradeMCQMulti(cid, q, box, chosen) {
     var correctArr = mcqLetterList(q);
@@ -662,7 +696,24 @@
     var res = el("div", "mres"); res.style.display = "none"; box.appendChild(res);
     var cb = causeBox(cid, q.id); box.appendChild(cb);
     box._cause = cb; box._res = res;
+    restoreJudgeView(cid, q, box);
     return box;
+  }
+  function restoreJudgeView(cid, q, box) {
+    var rec = judgeStore(cid)[q.id];
+    if (!rec || rec.last == null || rec.last === "") return;
+    var chosen = String(rec.last), correct = String(q.a).trim(), ok = chosen === correct;
+    Array.prototype.forEach.call(box.querySelectorAll(".mopt"), function (b) {
+      b.classList.remove("right", "wrong", "sel");
+      if (b.dataset.l === chosen) b.classList.add(ok ? "right" : "wrong");
+      if (!ok && b.dataset.l === correct) b.classList.add("right");
+      if (b.dataset.l === chosen) b.classList.add("sel");
+    });
+    var res = box._res; res.style.display = "block";
+    res.innerHTML = '<div class="hint restore-hint">已恢复上次作答：你选了 ' + esc(chosen) + "</div>" +
+      (ok ? '<span class="ok">✔ 正确</span>' : '<span class="no">✘ 错误</span>（正确答案：<b>' + esc(correct) + "</b>）") +
+      '<div class="q-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e || "") + "</div></div>";
+    box._cause.style.display = ok ? "none" : "flex";
   }
   function gradeJudge(cid, q, box, chosen) {
     var correct = String(q.a).trim();
@@ -723,6 +774,18 @@
     };
     bChk.onclick = box._check;
     bShow.onclick = function () { det.open = true; };
+    (function () {
+      var rec = fillStore(cid)[q.id];
+      if (!rec || rec.last == null || rec.last === "") return;
+      inp.value = String(rec.last);
+      var ok = fuzzyMatch(q.a, inp.value);
+      inp.classList.remove("right", "wrong"); inp.classList.add(ok ? "right" : "wrong");
+      res.style.display = "block";
+      res.innerHTML = '<div class="hint restore-hint">已恢复上次作答：' + esc(inp.value) + "</div>" +
+        (ok ? '<span class="ok">✔ 正确</span>' : '<span class="no">✘ 与参考答案不完全一致</span>，可点“显示答案”核对。') +
+        (q.e ? '<div class="q-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e) + "</div></div>" : "");
+      cb.style.display = ok ? "none" : "flex";
+    })();
     return box;
   }
 
