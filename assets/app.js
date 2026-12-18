@@ -506,22 +506,95 @@
     return ' <a class="ppt-jump" href="ppt.html?ch=' + encodeURIComponent(cid) + "&slide=" + (si + 1) + "&back=" + encodeURIComponent(cid) + '" target="_blank" rel="noopener">📽 对应PPT</a>';
   }
   /* ================= MCQ ================= */
+  function mcqAnswerLetters(q) {
+    var raw = String((q && q.a) || "").trim().toUpperCase();
+    var letters = raw.replace(/[^A-F]/g, "").split("").filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    var flagged = /多选|多项|不定项/.test(String((q && q.q) || ""));
+    var looksMulti = /^[A-F](?:\s*[,，、;；\/]?\s*[A-F])+$/.test(raw) || /^[A-F]{2,}$/.test(raw);
+    if (flagged) return letters.length ? letters.sort() : null;
+    return (looksMulti && letters.length > 1) ? letters.sort() : null;
+  }
+  function mcqIsMulti(q) { return !!mcqAnswerLetters(q); }
+  function mcqLetterList(q) { return mcqAnswerLetters(q) || []; }
   function renderMCQ(cid, q, idx) {
     var box = el("div", "q"); box.id = "q_" + q.id;
+    var multi = mcqIsMulti(q);
+    if (multi) box.classList.add("multi-q");
     box.appendChild(el("p", "qq", "第 " + idx + " 题 " + esc(cleanOCR(q.q)) + (q.mod ? '<span class="src">[' + esc(cleanOCR(q.mod)) + "]</span>" : "") + pptJump(cid, q)));
     var opts = el("div", "mcq");
     q.o.forEach(function (o) {
       var letter = o.trim().charAt(0);
       var b = el("button", "mopt", esc(cleanOCR(o)));
       b.dataset.l = letter;
-      b.onclick = function () { gradeMCQ(cid, q, box, letter); };
+      if (multi) {
+        b.onclick = function () {
+          var on = !b.classList.contains("sel");
+          b.classList.toggle("sel", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          var res0 = box._res; if (res0 && res0.style.display !== "none") { res0.style.display = "none"; res0.innerHTML = ""; }
+        };
+      } else {
+        b.onclick = function () { gradeMCQ(cid, q, box, letter); };
+      }
       opts.appendChild(b);
     });
+    if (multi) {
+      var mh = el("div", "hint multi-hint", "多选题：可选多项，选好后点“提交答案”；不会选一个就判分。");
+      box.appendChild(mh);
+    }
     box.appendChild(opts);
-    var res = el("div", "mres"); res.style.display = "none"; box.appendChild(res);
+    var res = el("div", "mres"); res.style.display = "none";
+    if (multi) {
+      var sub = el("button", "cp-opt multi-submit", "提交答案");
+      sub.onclick = function () {
+        var chosen = Array.prototype.map.call(box.querySelectorAll(".mopt.sel"), function (b) { return b.dataset.l; }).sort().join("");
+        if (!chosen) { res.style.display = "block"; res.innerHTML = '<span class="no">请至少选择一项。</span>'; return; }
+        gradeMCQMulti(cid, q, box, chosen);
+      };
+      box.appendChild(sub);
+    }
+    box.appendChild(res);
     var cb = causeBox(cid, q.id); box.appendChild(cb);
     box._cause = cb; box._res = res;
     return box;
+  }
+  function gradeMCQMulti(cid, q, box, chosen) {
+    var correctArr = mcqLetterList(q);
+    var chosenArr = String(chosen || "").split("").filter(Boolean).sort();
+    var correct = correctArr.join("");
+    var ok = chosenArr.length === correctArr.length && chosenArr.every(function (x, i) { return x === correctArr[i]; });
+    var store = mcqStore(cid);
+    var rec = store[q.id] || { ok: 0, miss: 0 };
+    rec.last = chosen;
+    if (ok) { rec.ok++; rec.miss = Math.max(0, rec.miss - 1); } else { rec.miss++; rec.ok = Math.max(0, rec.ok - 1); }
+    store[q.id] = rec; jset(skey(cid, "mcq"), store); touch(cid);
+    Array.prototype.forEach.call(box.querySelectorAll(".mopt"), function (b) {
+      b.classList.remove("right", "wrong");
+      if (correctArr.indexOf(b.dataset.l) >= 0) b.classList.add("right");
+      if (chosenArr.indexOf(b.dataset.l) >= 0 && correctArr.indexOf(b.dataset.l) < 0) b.classList.add("wrong");
+    });
+    var res = box._res; res.style.display = "block";
+    var mh = (ok ? '<span class="ok">✔ 正确</span>' : '<span class="no">✘ 错误</span>（正确答案：<b>' + esc(correctArr.join("、")) + "</b>）") +
+      '<div class="q-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e || "") + "</div></div>";
+    if (q.oe && q.oe.length) {
+      mh += '<div class="q-oe"><b>选项解析</b><ul>' + q.oe.map(function (x, i) {
+        return "<li><b>" + String(q.o && q.o[i] ? q.o[i] : "").trim().charAt(0) + "</b>：" + esc(x) + "</li>";
+      }).join("") + "</ul></div>";
+    }
+    res.innerHTML = mh;
+    var rbtn = el("button", "cp-opt", "再做一次");
+    rbtn.onclick = function () {
+      Array.prototype.forEach.call(box.querySelectorAll(".mopt"), function (b) { b.classList.remove("sel", "right", "wrong"); b.setAttribute("aria-pressed", "false"); });
+      res.style.display = "none"; res.innerHTML = "";
+      box._cause.style.display = "none";
+    };
+    res.appendChild(rbtn);
+    box._cause.style.display = ok ? "none" : "flex";
+    if (!ok) addWrong(cid, { id: q.id, type: "mcq", q: q.q, correct: correct, chosen: chosen, cause: "", ts: Date.now() });
+    else clearWrong(cid, q.id);
+    kpRecord(q.kpId || q.kp, ok);
+    refreshMasteryViews();
+    if (!ok) srsRate(q.id, 0); else if (srsGet(q.id)) srsRate(q.id, 2);
   }
 
   function gradeMCQ(cid, q, box, chosen) {
@@ -763,8 +836,20 @@
     redo.style.display = "none";
     var rfb = el("div", "cp-fb");
     function clear() { clearWrong(cid, e.id); if (onRemoved) onRemoved(item); }
+    var wrongMulti = null;
+    if (q) wrongMulti = mcqAnswerLetters(q);
+    if (!wrongMulti) {
+      var cc = String(e.correct || "").toUpperCase().replace(/[^A-F]/g, "");
+      if (cc.length > 1) wrongMulti = cc.split("").filter(function (x, i, a) { return a.indexOf(x) === i; }).sort();
+    }
     function correctDisplay() {
       var cd = e.correct;
+      if (wrongMulti) {
+        return wrongMulti.map(function (l) {
+          var hit = q && q.o ? q.o.filter(function (o) { return String(o).trim().charAt(0) === l; })[0] : null;
+          return hit || l;
+        }).join("；");
+      }
       if (q && q.o) {
         var hit = q.o.filter(function (o) { return String(o).trim().charAt(0) === String(cd).trim(); })[0];
         if (hit) cd = hit;
@@ -789,7 +874,23 @@
     function build() {
       if (built) return; built = true;
       var opts = (q && q.o) ? q.o : (e.type === "judge" ? ["对", "错"] : null);
-      if (opts) {
+      if (opts && wrongMulti) {
+        redo.appendChild(el("div", "hint multi-hint", "多选题：选好多项后点“提交答案”。"));
+        opts.forEach(function (o) {
+          var ob = el("button", "mopt", esc(cleanOCR(o)));
+          ob.style.cssText = "display:inline-block;margin:4px 6px 4px 0;width:auto";
+          ob.dataset.l = String(o).trim().charAt(0);
+          ob.onclick = function () { ob.classList.toggle("sel"); };
+          redo.appendChild(ob);
+        });
+        var msub = el("button", "ok", "提交答案"); msub.style.cssText = "width:auto;margin:4px 0;display:block";
+        msub.onclick = function () {
+          var chosen = Array.prototype.map.call(redo.querySelectorAll(".mopt.sel"), function (b) { return b.dataset.l; }).sort().join("");
+          if (!chosen) { rfb.innerHTML = '<span class="no">请至少选择一项。</span>'; return; }
+          reveal(chosen === wrongMulti.slice().sort().join(""));
+        };
+        redo.appendChild(msub);
+      } else if (opts) {
         opts.forEach(function (o) {
           var ob = el("button", "mopt", esc(cleanOCR(o)));
           ob.style.cssText = "display:inline-block;margin:4px 6px 4px 0;width:auto";
@@ -1420,7 +1521,7 @@
     var no = 0;
     function hn(t) { return head(["一","二","三","四","五","六","七","八"][no++] + "、" + t); }
     if (counts.short) { box.appendChild(hn("原书课后题（简答/计算）")); ch.short.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "short")); }); }
-    if (counts.mcq) { box.appendChild(hn("补充选择题（点选项即时判分）")); ch.mcq.forEach(function (q, i) { box.appendChild(renderMCQ(cid, q, i + 1)); }); }
+    if (counts.mcq) { box.appendChild(hn("补充选择题（单选点选即时判分；多选选好后提交）")); ch.mcq.forEach(function (q, i) { box.appendChild(renderMCQ(cid, q, i + 1)); }); }
     if (counts.judge) { box.appendChild(hn("补充判断题")); ch.judge.forEach(function (q, i) { box.appendChild(renderJudge(cid, q, i + 1)); }); }
     if (counts.fill) { box.appendChild(hn("补充填空题")); ch.fill.forEach(function (q, i) { box.appendChild(renderFill(cid, q, i + 1)); }); }
     if (counts.term) { box.appendChild(hn("名词解释（自评）")); ch.term.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "term")); }); }
@@ -1428,6 +1529,8 @@
     sec.appendChild(box);
     var bar = el("div", "navbtns");
     var gb = el("button", "navbtn", "📋 本章测试交卷判分"); gb.onclick = function () { mGradeAll(cid); }; bar.appendChild(gb);
+    var wb = el("button", "navbtn", "📕 本章错题本"); wb.onclick = function () { openWrongDrawer(cid, ch); }; bar.appendChild(wb);
+    var sb = el("button", "navbtn", "📊 学习统计"); sb.onclick = function () { var host = document.getElementById("statsbox"); if (host) { renderStats(cid, ch, host); host.scrollIntoView({ behavior: "smooth" }); } }; bar.appendChild(sb);
     var eb = el("a", "navbtn", "⏱ 进入本章限时测试"); eb.href = "exam.html?ch=" + encodeURIComponent(cid); eb.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(eb);
     sec.appendChild(bar);
     return sec;
@@ -1607,6 +1710,10 @@
     initSidebarResize(aside, sidebarHandle);
     if (cid.indexOf("t-") === 0) {
       aside.innerHTML = '<div class="ttl">' + esc(ch.title) + '</div><a href="index.html">← 老师PPT教程目录</a><a href="../index.html">← 生物化学主页</a><a href="#chapter-test">📝 本章自测</a><a href="#chapter-bank">📚 配套题库</a>';
+      var tbar = el("div", "navbtns");
+      var twb = el("button", "navbtn", "📕 本章错题本"); twb.onclick = function () { openWrongDrawer(cid, ch); }; tbar.appendChild(twb);
+      var tsb = el("button", "navbtn", "📊 学习统计"); tsb.onclick = function () { var host = document.getElementById("statsbox"); if (host) { renderStats(cid, ch, host); host.scrollIntoView({ behavior: "smooth" }); } }; tbar.appendChild(tsb);
+      aside.appendChild(tbar);
     } else {
       aside.innerHTML = '<div class="ttl">' + esc(ch.title) + '</div><a href="bc.html">← bc01–14 目录</a><a href="index.html">旧版首页</a><a href="learn.html">📚 36章详细目录</a><a href="textbook.html">📚 教材对照表</a><a href="glossary.html">📖 术语表</a><a href="review.html">🔁 今日复习</a><a href="flashcards.html?ch=' + esc(cid) + '">🃏 闪卡</a><a href="diag.html?ch=' + esc(cid) + '">🩺 本章诊断测</a><a href="exam.html?ch=' + esc(cid) + '">📝 本章测试（期末风格）</a><a href="exam.html">📝 全站模拟测验</a>';
     }
@@ -2156,7 +2263,7 @@
     document.querySelectorAll(".q").forEach(function (q) { if (typeof q._check === "function") { q._check(); n++; } });
     var ch = window.CHAPTERS[cid], host = document.getElementById("statsbox");
     if (ch && host) renderStats(cid, ch, host);
-    alert("已判分：本次检查 " + n + " 道填空题。选择题为点选即时判分。可在左侧查看『学习统计』或『错题本』。");
+    alert("已判分：本次检查 " + n + " 道填空题。单选题/判断题为点选即时判分；多选题需选好后提交。可在左侧查看『学习统计』或『错题本』。");
   }
 
   /* ================= flashcards (auto-derived) ================= */
