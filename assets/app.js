@@ -1582,20 +1582,23 @@
     var total = counts.mcq + counts.judge + counts.fill + counts.short + counts.calc + counts.term;
     if (!total) return null;
     var sec = el("section", "chapter-test"); sec.id = "chapter-test";
-    sec.appendChild(el("h2", "", "📝 本章章节测试（原书课后题优先）"));
-    sec.appendChild(el("p", "hint", "第一部分为朱圣庚第4版本章课后题；客观题用于补充检测。共 " + total + " 题。"));
+    var isTeacherTest = cid.indexOf("t-") === 0;
+    sec.appendChild(el("h2", "", "📝 本章章节测试" + (isTeacherTest ? "（老师PPT重点 · 按题型分类）" : "（原书课后题优先）")));
+    sec.appendChild(el("p", "hint", isTeacherTest ? "按老师PPT本章重点出题，覆盖选择、判断、填空、名词解释、简答、论述/推导；共 " + total + " 题。" : "第一部分为朱圣庚第4版本章课后题；客观题用于补充检测。共 " + total + " 题。"));
     sec.appendChild(el("p", "hint", "PPT按钮仅在已确认对应页码的题显示；未确认题目不显示按钮，避免跳到章节标题页或导读页。"));
     var box = el("details", "test-wrap"); box.open = false;
     box.appendChild(el("summary", "", "展开本章测试（" + total + " 题）"));
     function head(t) { return el("h3", "", t); }
     var no = 0;
     function hn(t) { return head(["一","二","三","四","五","六","七","八"][no++] + "、" + t); }
-    if (counts.short) { box.appendChild(hn("原书课后题（简答/计算）")); ch.short.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "short")); }); }
-    if (counts.mcq) { box.appendChild(hn("补充选择题（单选点选即时判分；多选选好后提交）")); ch.mcq.forEach(function (q, i) { box.appendChild(renderMCQ(cid, q, i + 1)); }); }
-    if (counts.judge) { box.appendChild(hn("补充判断题")); ch.judge.forEach(function (q, i) { box.appendChild(renderJudge(cid, q, i + 1)); }); }
-    if (counts.fill) { box.appendChild(hn("补充填空题")); ch.fill.forEach(function (q, i) { box.appendChild(renderFill(cid, q, i + 1)); }); }
-    if (counts.term) { box.appendChild(hn("名词解释（自评）")); ch.term.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "term")); }); }
-    if (counts.calc) { box.appendChild(hn("补充论述/计算题（自评）")); ch.calc.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "calc")); }); }
+    function addShort() { if (counts.short) { box.appendChild(hn(isTeacherTest ? "简答题" : "原书课后题（简答/计算）")); ch.short.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "short")); }); } }
+    function addMcq() { if (counts.mcq) { box.appendChild(hn(isTeacherTest ? "选择题（单选点选即时判分；多选选好后提交）" : "补充选择题（单选点选即时判分；多选选好后提交）")); ch.mcq.forEach(function (q, i) { box.appendChild(renderMCQ(cid, q, i + 1)); }); } }
+    function addJudge() { if (counts.judge) { box.appendChild(hn(isTeacherTest ? "判断题" : "补充判断题")); ch.judge.forEach(function (q, i) { box.appendChild(renderJudge(cid, q, i + 1)); }); } }
+    function addFill() { if (counts.fill) { box.appendChild(hn(isTeacherTest ? "填空题" : "补充填空题")); ch.fill.forEach(function (q, i) { box.appendChild(renderFill(cid, q, i + 1)); }); } }
+    function addTerm() { if (counts.term) { box.appendChild(hn(isTeacherTest ? "名词解释（自评）" : "名词解释（自评）")); ch.term.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "term")); }); } }
+    function addCalc() { if (counts.calc) { box.appendChild(hn(isTeacherTest ? "论述 / 推导 / 计算题（自评）" : "补充论述/计算题（自评）")); ch.calc.forEach(function (q, i) { box.appendChild(renderSelf(cid, q, i + 1, "calc")); }); } }
+    if (isTeacherTest) { addMcq(); addJudge(); addFill(); addTerm(); addShort(); addCalc(); }
+    else { addShort(); addMcq(); addJudge(); addFill(); addTerm(); addCalc(); }
     sec.appendChild(box);
     var bar = el("div", "navbtns");
     var gb = el("button", "navbtn", "📋 本章测试交卷判分"); gb.onclick = function () { mGradeAll(cid); }; bar.appendChild(gb);
