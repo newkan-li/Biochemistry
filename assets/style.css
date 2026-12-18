@@ -726,3 +726,12 @@ html[data-theme="dark"] .q-method b,html[data-theme="dark"] .type-plan b{color:#
 html[data-theme="dark"] .type-plan{background:#1a2530;border-color:#33475a;color:#b9c9d8}
 html[data-theme="sepia"] .q-method{background:#f2e8d2;color:#4a3f2c;border-left-color:#8a6431}
 html[data-theme="sepia"] .type-plan{background:#f6ecd2;border-color:#ddcda6;color:#5a4a2a}
+
+/* 选择题选项化学结构 */
+.opt-structs{margin:6px 0 8px;padding:7px 10px;border:1px solid #b7d0c2;background:#f4fbf6;border-radius:8px;font-size:12px;line-height:1.65;color:#204a35}
+.opt-structs b{color:#166534}
+.opt-structs ul{margin:4px 0 0 18px;padding:0}
+.opt-structs li{margin:2px 0;font-family:"Consolas","Menlo","Courier New",monospace;font-size:11.5px;white-space:pre-wrap}
+html[data-theme="dark"] .opt-structs{background:#182a20;border-color:#2c4a38;color:#b7dcc4}
+html[data-theme="dark"] .opt-structs b{color:#7fd69c}
+html[data-theme="sepia"] .opt-structs{background:#eef3df;border-color:#c9d6ae;color:#33452a}

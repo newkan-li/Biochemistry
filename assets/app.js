@@ -508,9 +508,9 @@
   }
   /* ================= MCQ ================= */
   function questionKnowledge(q, kind) {
-    var t = (kind === "term") ? ((q && (q.def || q.a)) || "") : ((q && (q.e || q.guide || q.def)) || "");
-    t = String(t).replace(/\s+/g, " ").trim();
-    return t || "本题考查本页核心概念，请结合PPT讲解理解定义、条件、结构和应用。";
+    if (q && q.knowledge) return String(q.knowledge).replace(/\s+/g, " ").trim();
+    if (q && q.guide) return "本题考查题干数据/公式的运用：先阅读“解题所需数据/公式”，再结合本页概念判断；作答后再对照解析理解为什么。";
+    return "本题考查本页核心概念、结构、条件或机制。先读题干并比较选项/条件，作答后再对照解析理解为什么。";
   }
   function renderMethodBlock(q, kind) {
     if (!CHAPTER_TEST_MODE) return null;
@@ -577,6 +577,11 @@
       box.appendChild(mh);
     }
     box.appendChild(opts);
+    if (Array.isArray(q.optStructs) && q.optStructs.length) {
+      var osb = el("div", "opt-structs");
+      osb.innerHTML = "<b>🧪 选项化学结构 / 表达式（先比较，再作答）：</b><ul>" + q.optStructs.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+      box.appendChild(osb);
+    }
     var res = el("div", "mres"); res.style.display = "none";
     if (multi) {
       var sub = el("button", "cp-opt multi-submit", "提交答案");
