@@ -521,6 +521,13 @@
     var multi = mcqIsMulti(q);
     if (multi) box.classList.add("multi-q");
     box.appendChild(el("p", "qq", "第 " + idx + " 题 " + esc(cleanOCR(q.q)) + (q.mod ? '<span class="src">[' + esc(cleanOCR(q.mod)) + "]</span>" : "") + pptJump(cid, q)));
+    if (q.guide || q.formula) {
+      var gd = el("details", "q-guide"); gd.open = true;
+      gd.innerHTML = '<summary>📎 解题所需数据 / 公式</summary><div class="q-guidebody">' +
+        (q.guide ? fmtAns(q.guide) : "") +
+        (q.formula ? '<div class="q-formula"><b>公式：</b>' + fmtAns(q.formula) + "</div>" : "") + "</div>";
+      box.appendChild(gd);
+    }
     var opts = el("div", "mcq");
     q.o.forEach(function (o) {
       var letter = o.trim().charAt(0);
