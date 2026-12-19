@@ -510,12 +510,14 @@
   function questionKnowledge(q, kind) {
     if (q && q.knowledge) return String(q.knowledge).replace(/\s+/g, " ").trim();
     if (q && q.guide) return "本题考查题干数据/公式的运用：先阅读“解题所需数据/公式”，再结合本页概念判断；作答后再对照解析理解为什么。";
-    return "本题考查本页核心概念、结构、条件或机制。先读题干并比较选项/条件，作答后再对照解析理解为什么。";
+    return "";
   }
   function renderMethodBlock(q, kind) {
     if (!CHAPTER_TEST_MODE) return null;
+    var txt = questionKnowledge(q, kind);
+    if (!txt) return null;
     var d = el("div", "q-method");
-    d.innerHTML = "<b>🎯 本题考查知识点（学懂再做）：</b>" + esc(questionKnowledge(q, kind));
+    d.innerHTML = "<b>🎯 本题考查知识点（学懂再做）：</b>" + esc(txt);
     return d;
   }
   function typePlanText(kind) {
