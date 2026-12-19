@@ -2191,7 +2191,12 @@
     jump.style.cssText = "width:auto;display:inline-block;margin:6px 0;text-decoration:none";
     main.appendChild(jump);
     var exBtn = el("a", "navbtn", "📝 本章测试（期末风格）");
-    exBtn.href = (cid.indexOf("t-") === 0 ? "../exam.html?ch=" : "exam.html?ch=") + encodeURIComponent(cid);
+    if (cid.indexOf("t-") === 0) {
+      exBtn.textContent = "📝 本章章节测试（老师PPT重点）";
+      exBtn.href = "#chapter-test";
+    } else {
+      exBtn.href = "exam.html?ch=" + encodeURIComponent(cid);
+    }
     exBtn.style.cssText = "width:auto;display:inline-block;margin:6px 0 6px 8px;text-decoration:none;background:#8a3a30;border-color:#8a3a30";
     main.appendChild(exBtn);
     if (Array.isArray(ch.aminoGallery) && ch.aminoGallery.length) {
