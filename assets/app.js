@@ -1644,7 +1644,7 @@
     var gb = el("button", "navbtn", "📋 本章测试交卷判分"); gb.onclick = function () { mGradeAll(cid); }; bar.appendChild(gb);
     var wb = el("button", "navbtn", "📕 本章错题本"); wb.onclick = function () { openWrongDrawer(cid, ch); }; bar.appendChild(wb);
     var sb = el("button", "navbtn", "📊 学习统计"); sb.onclick = function () { var host = document.getElementById("statsbox"); if (host) { renderStats(cid, ch, host); host.scrollIntoView({ behavior: "smooth" }); } }; bar.appendChild(sb);
-    var eb = el("a", "navbtn", "⏱ 进入本章限时测试"); eb.href = "exam.html?ch=" + encodeURIComponent(cid); eb.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(eb);
+    var eb = el("a", "navbtn", "⏱ 进入本章限时测试"); eb.href = (cid.indexOf("t-") === 0 ? "../exam.html?ch=" : "exam.html?ch=") + encodeURIComponent(cid); eb.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(eb);
     sec.appendChild(bar);
     return sec;
   }
@@ -2133,7 +2133,7 @@
     ctA.href = "#chapter-test"; aside.appendChild(ctA);
     if (ch.bank && ch.bank.length) { var bkA = el("a", "sub", "📚 配套题库 · 考研真题"); bkA.href = "#chapter-bank"; aside.appendChild(bkA); }
     var exA = el("a", "sub", "⏱ 本章限时测试");
-    exA.href = "exam.html?ch=" + encodeURIComponent(cid); aside.appendChild(exA);
+    exA.href = (cid.indexOf("t-") === 0 ? "../exam.html?ch=" : "exam.html?ch=") + encodeURIComponent(cid); aside.appendChild(exA);
     var tools = el("div", "navbtns");
     function tb(label, fn) { var b = el("button", "navbtn", label); b.onclick = fn; tools.appendChild(b); }
     tb("📕 本章错题本", function () { openWrongDrawer(cid, ch); });
@@ -2191,7 +2191,7 @@
     jump.style.cssText = "width:auto;display:inline-block;margin:6px 0;text-decoration:none";
     main.appendChild(jump);
     var exBtn = el("a", "navbtn", "📝 本章测试（期末风格）");
-    exBtn.href = "exam.html?ch=" + encodeURIComponent(cid);
+    exBtn.href = (cid.indexOf("t-") === 0 ? "../exam.html?ch=" : "exam.html?ch=") + encodeURIComponent(cid);
     exBtn.style.cssText = "width:auto;display:inline-block;margin:6px 0 6px 8px;text-decoration:none;background:#8a3a30;border-color:#8a3a30";
     main.appendChild(exBtn);
     if (Array.isArray(ch.aminoGallery) && ch.aminoGallery.length) {
