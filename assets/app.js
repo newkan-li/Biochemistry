@@ -1140,7 +1140,8 @@
       });
     }
     document.body.appendChild(d);
-    document.getElementById("wbClose").onclick = function () { d.remove(); };
+    document.body.classList.add("wrong-open");
+    document.getElementById("wbClose").onclick = function () { d.remove(); document.body.classList.remove("wrong-open"); };
   }
 
   /* ================= backup / restore ================= */
