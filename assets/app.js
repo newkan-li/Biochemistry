@@ -1116,6 +1116,7 @@
     var b = document.getElementById("wrongFabBtn");
     if (!b) {
       b = el("button", "wrong-fab", "📕 错题本"); b.id = "wrongFabBtn";
+      b.style.cssText = "position:fixed;right:12px;top:64px;z-index:1400;background:#1f5c8b;color:#fff;border:0;border-radius:22px;padding:10px 15px;box-shadow:0 6px 18px #1f5c8b55;cursor:pointer;font:inherit;font-size:13.5px";
       b.onclick = function () { openWrongDrawer(window.__wrongFabCid, window.__wrongFabCh); };
       document.body.appendChild(b);
     }
@@ -1141,7 +1142,8 @@
     }
     document.body.appendChild(d);
     document.body.classList.add("wrong-open");
-    document.getElementById("wbClose").onclick = function () { d.remove(); document.body.classList.remove("wrong-open"); };
+    var _fab = document.getElementById("wrongFabBtn"); if (_fab) _fab.style.display = "none";
+    document.getElementById("wbClose").onclick = function () { d.remove(); document.body.classList.remove("wrong-open"); var _f = document.getElementById("wrongFabBtn"); if (_f) _f.style.display = "block"; };
   }
 
   /* ================= backup / restore ================= */
