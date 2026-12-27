@@ -1644,6 +1644,22 @@
     ch.calc.push({ id: "t_calc_extra_" + ch.id, type: "计算题", subtype: "计算", q: ex.q, a: ex.a, kps: ex.kps, kp: null, knowledge: ex.a, src: "老师PPT章节测试补充" });
   }
   var BC_TEACHER_MCQ_OVERRIDE = {
+    "t-primary": [
+      {id:"t-primary_ch_mcq_1",q:"关于肽键，叙述正确的是（　）",o:["A. C—N单键自由旋转","B. 两羧基脱水缩合","C. 完全为C—N双键","D. 部分双键不可自由旋转"],a:"D",e:"肽键C—N具有部分双键性质，不能自由旋转；由氨基与羧基脱水缩合形成。"},
+      {id:"t-primary_ch_mcq_2",q:"肽平面包括的原子是（　）",o:["A. C/O/N/H与两侧α-C共6原子","B. 仅C、N同平面","C. 两侧α-C与R基共6原子","D. 两个完整氨基酸共6原子"],a:"A",e:"肽平面由肽键C、O、N、H及两侧α-C共6个原子组成。"},
+      {id:"t-primary_ch_mcq_3",q:"除脯氨酸外，肽键最常见构象是（　）",o:["A. 顺式","B. 反式","C. 左旋","D. 无规"],a:"B",e:"肽键通常为反式构象以避免侧链空间位阻；脯氨酸前常可顺式。"},
+      {id:"t-primary_ch_mcq_4",q:"用于标记并测定肽链N端的是（　）",o:["A. 羧肽酶A","B. 溴化氰","C. 异硫氰酸苯酯","D. 过甲酸"],a:"C",e:"异硫氰酸苯酯(PITC)用于Edman法标记并测定N端。"},
+      {id:"t-primary_ch_mcq_5",q:"溴化氰专一性切割的肽键是（　）",o:["A. Met羧基侧","B. Lys/Arg羧基侧","C. 芳香族羧基侧","D. Asn-Gly之间"],a:"A",e:"CNBr专一性切割甲硫氨酸羧基侧的肽键。"},
+      {id:"t-primary_ch_mcq_6",q:"胰蛋白酶水解产生的肽段C端通常是（　）",o:["A. Asp/Glu","B. Lys/Arg","C. Met","D. Pro"],a:"B",e:"胰蛋白酶切开Lys或Arg羧基侧肽键，产物C端为Lys/Arg。"},
+      {id:"t-primary_ch_mcq_7",q:"测定C端氨基酸常用（　）",o:["A. 胰蛋白酶","B. 胃蛋白酶","C. 核糖核酸酶","D. 羧肽酶"],a:"D",e:"羧肽酶从C端逐个水解氨基酸，用于测定C端序列。"},
+      {id:"t-primary_ch_mcq_8",q:"对角线电泳用于确定（　）",o:["A. N端","B. 氨基酸组成","C. 二硫键位置","D. 肽键键长"],a:"C",e:"对角线电泳通过二硫键断裂前后肽段迁移变化确定二硫键位置。"},
+      {id:"t-primary_ch_mcq_9",q:"牛胰岛素A、B链间及链内二硫键总数是（　）",o:["A. 3对","B. 1对","C. 2对","D. 4对"],a:"A",e:"牛胰岛素共有3对二硫键：2对链间和1对链内。"},
+      {id:"t-primary_ch_mcq_10",q:"比较不同物种细胞色素c，亲缘越近通常（　）",o:["A. 序列差异越大","B. 序列差异越小","C. 序列完全相同","D. 分子量越大"],a:"B",e:"亲缘关系越近，细胞色素c的氨基酸序列差异通常越小。"},
+      {id:"t-primary_add_mcq_1",q:"谷胱甘肽的组成和特殊肽键是（　）",o:["A. α-Glu-Cys-Gly","B. GSSG","C. γ-Glu-Cys-Gly","D. Tyr-Gly-Gly-Phe-Met"],a:"C",e:"谷胱甘肽为γ-Glu-Cys-Gly，含γ-谷氨酰键。"},
+      {id:"t-primary_add_mcq_2",q:"甲硫氨酸脑啡肽的序列是（　）",o:["A. Tyr-Gly-Phe-Met","B. Phe-Gly-Gly-Tyr-Met","C. Tyr-Gly-Gly-Met-Phe","D. Tyr-Gly-Gly-Phe-Met"],a:"D",e:"甲硫氨酸脑啡肽序列为Tyr-Gly-Gly-Phe-Met。"},
+      {id:"t-primary_add_mcq_3",q:"牛胰核糖核酸酶A分子内二硫键对数是（　）",o:["A. 4对","B. 2对","C. 3对","D. 5对"],a:"A",e:"牛胰核糖核酸酶A含4对二硫键。"},
+      {id:"t-primary_add_mcq_4",q:"重叠肽法主要用于（　）",o:["A. N端测定","B. 肽段次序","C. C端测定","D. 二硫键位置"],a:"B",e:"重叠肽法通过不同肽段重叠关系确定肽段在原链中的次序。"}
+    ],
     "t-aa": [
       {id:"t-aa_ch_mcq_1",q:"下列标准氨基酸中没有手性α-碳的是（　）",o:["A. 丙氨酸","B. 缬氨酸","C. 丝氨酸","D. 甘氨酸"],a:"D",e:"甘氨酸的α-碳连接两个H，不具手性。"},
       {id:"t-aa_ch_mcq_2",q:"生理pH下侧链带负电荷的是（　）",o:["A. 赖氨酸","B. 天冬氨酸","C. 组氨酸","D. 半胱氨酸"],a:"B",e:"天冬氨酸侧链羧基在生理pH下解离带负电。"},
