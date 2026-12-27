@@ -682,6 +682,60 @@
     if (!ok) srsRate(q.id, 0); else if (srsGet(q.id)) srsRate(q.id, 2);
   }
 
+  function buildFourAnalysis(q, chosen) {
+    var correct = String(q.a || "").trim();
+    function optText(letter) { var arr = q.o || []; for (var i = 0; i < arr.length; i++) if (String(arr[i]).trim().charAt(0) === String(letter)) return String(arr[i]).trim(); return String(letter); }
+    function bare(t) { return String(t || "").replace(/^[A-D][.、．]\s*/, ""); }
+    var hay = String(q.q || "") + " " + String(q.e || "");
+    var topics = [
+      [/竞争性抑制/, "竞争性抑制：Km增大、Vmax不变，增加底物可解除"],
+      [/非竞争性抑制/, "非竞争性抑制：Km不变、Vmax降低"],
+      [/反竞争性抑制/, "反竞争性抑制：Km和Vmax均降低，双倒数图平行"],
+      [/双倒数|Lineweaver/i, "Lineweaver-Burk双倒数图：纵截距1/Vmax，横截距-1/Km"],
+      [/米氏|Km/, "米氏方程与Km：v=Vmax[S]/(Km+[S])，Km是v=Vmax/2时的底物浓度"],
+      [/全酶|辅酶|辅基/, "全酶=酶蛋白+辅助因子；辅酶结合松可透析，辅基结合紧不易透析"],
+      [/比活力|活力单位|kcat|转换数/i, "酶活力：U为每分钟转化1μmol底物；比活力=U/mg蛋白；kcat为每活性中心单位时间转化数"],
+      [/别构|协同/, "别构酶：效应物结合别构部位改变构象；正协同呈S形，K型改亲和力、V型改Vmax"],
+      [/酶原/, "酶原激活：有限水解切除抑制肽段，暴露活性中心"],
+      [/共价修饰|磷酸化|级联/, "共价修饰：磷酸化/去磷酸化、乙酰化等，常呈级联放大"],
+      [/核酶/, "核酶：具催化功能的RNA，活性依赖RNA特定三维结构"],
+      [/同工酶|LDH/i, "同工酶：催化同一反应但结构/性质不同；LDH由H/M亚基组成5种四聚体"],
+      [/抗体酶/, "抗体酶：具催化活性的免疫球蛋白，用过渡态类似物诱导产生"],
+      [/诱导酶|组成酶/, "诱导酶加诱导物后合成增加；组成酶经常表达"],
+      [/维生素|VB|TPP|FAD|NAD|CoA|PLP|叶酸|生物素|硫辛酸/i, "维生素：记辅酶形式、功能、缺乏症三要素（如VB1→TPP→脚气病）"]
+    ];
+    var topic = "本题考点：" + (q.src || "生物化学知识要点");
+    for (var ti = 0; ti < topics.length; ti++) if (topics[ti][0].test(hay)) { topic = "本题考点：" + topics[ti][1]; break; }
+    var pitfall = "先圈出题干关键词（正确/错误/不属于），再对照正确选项与干扰项；不要只凭选项长短判断。";
+    var pits = [
+      [/竞争性抑制/, "易错：竞争性抑制不是Km不变；Km增大、Vmax不变，双倒数交于纵轴。"],
+      [/非竞争性抑制/, "易错：非竞争性抑制Km不变而Vmax降低，增加底物不能解除。"],
+      [/反竞争性抑制/, "易错：反竞争性抑制只结合ES，Km和Vmax都降低，双倒数两条线平行。"],
+      [/米氏|Km/, "易错：Km不是最大速率时的底物浓度，而是v=Vmax/2时的底物浓度。"],
+      [/全酶|辅基|辅酶/, "易错：辅酶结合松可透析；辅基结合紧不易透析；全酶必须含辅助因子。"],
+      [/酶原/, "易错：酶原激活是有限水解，不是完全降解成氨基酸。"],
+      [/别构|协同/, "易错：别构调节是非共价、可逆的；K型改亲和力，V型主要改Vmax。"],
+      [/维生素/, "易错：辅酶形式与缺乏症要成对记；Vpp是烟酸（NAD+/NADP+），VB3泛酸对应CoA。"]
+    ];
+    for (var pi = 0; pi < pits.length; pi++) if (pits[pi][0].test(hay)) { pitfall = pits[pi][1]; break; }
+    var opts = "";
+    (q.o || []).forEach(function (o, i) {
+      var L = String.fromCharCode(65 + i), txt = bare(o), ok = L === correct;
+      var reason = "";
+      if (q.oe && q.oe[i]) reason = q.oe[i];
+      else if (ok) reason = q.e || "符合题干要求。";
+      else reason = "不符合题干要求。正确表述应参照 " + correct + "：" + bare(optText(correct)) + "。";
+      opts += "<li><b>" + L + (ok ? " ✔" : " ✘") + "</b> " + esc(txt) + "：" + esc(reason) + "</li>";
+    });
+    return '<div class="q-exp four-exp">' +
+      '<div class="four-sec"><b>① 考点：</b>' + esc(topic.replace(/^本题考点：/, "")) + '</div>' +
+      '<div class="four-sec"><b>② 解题依据：</b>' + esc(q.e || "见教材/PDF对应知识点。") + '</div>' +
+      '<div class="four-sec"><b>③ 逐项分析：</b><ul>' + opts + '</ul></div>' +
+      '<div class="four-sec"><b>④ 易错提醒：</b>' + esc(pitfall.replace(/^易错：/, "")) + '</div>' +
+      (q.pdfReq ? '<div class="pdfreq"><b>📄 PDF原文字要求：</b>' + esc(q.pdfReq) + '</div>' : '') +
+      (q.teachKey ? '<div class="pdfreq"><a href="#teach-' + esc(q.teachKey) + '">📚 没看懂？点这里看「' + esc(q.teachKey) + '」知识点精讲</a></div>' : '') +
+      '</div>';
+  }
   function gradeMCQ(cid, q, box, chosen) {
     var correct = String(q.a).trim();
     var ok = chosen === correct;
@@ -700,9 +754,7 @@
     var res = box._res; res.style.display = "block";
     function optText(letter) { var arr = q.o || []; for (var i = 0; i < arr.length; i++) if (String(arr[i]).trim().charAt(0) === String(letter)) return String(arr[i]).trim(); return String(letter); }
     var mh = (ok ? '<span class="ok">✔ 回答正确</span>' : '<span class="no">✘ 回答错误</span>') +
-      '<div class="q-exp"><div><b>你的选择：</b>' + esc(optText(chosen)) + '</div><div><b>正确答案：</b>' + esc(optText(correct)) + '</div><b>解析思路：</b><div class="anspts">' + fmtExp(q.e || "") + '</div>' +
-      (q.pdfReq ? '<div class="pdfreq"><b>📄 PDF原文字要求：</b>' + esc(q.pdfReq) + '</div>' : '') +
-      (q.teachKey ? '<div class="pdfreq"><a href="#teach-' + esc(q.teachKey) + '">📚 没看懂？点这里看「' + esc(q.teachKey) + '」知识点精讲</a></div>' : '') + '</div>';
+      '<div class="q-exp"><div><b>你的选择：</b>' + esc(optText(chosen)) + '</div><div><b>正确答案：</b>' + esc(optText(correct)) + '</div>' + buildFourAnalysis(q, chosen) + '</div>';
     if (q.oe && q.oe.length) {
       mh += '<div class="q-oe"><b>选项解析</b><ul>' + q.oe.map(function (x, i) {
         return "<li><b>" + String(q.o && q.o[i] ? q.o[i] : "").trim().charAt(0) + "</b>：" + esc(x) + "</li>";
