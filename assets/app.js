@@ -701,7 +701,8 @@
     function optText(letter) { var arr = q.o || []; for (var i = 0; i < arr.length; i++) if (String(arr[i]).trim().charAt(0) === String(letter)) return String(arr[i]).trim(); return String(letter); }
     var mh = (ok ? '<span class="ok">✔ 回答正确</span>' : '<span class="no">✘ 回答错误</span>') +
       '<div class="q-exp"><div><b>你的选择：</b>' + esc(optText(chosen)) + '</div><div><b>正确答案：</b>' + esc(optText(correct)) + '</div><b>解析思路：</b><div class="anspts">' + fmtExp(q.e || "") + '</div>' +
-      (q.pdfReq ? '<div class="pdfreq"><b>📄 PDF原文字要求：</b>' + esc(q.pdfReq) + '</div>' : '') + '</div>';
+      (q.pdfReq ? '<div class="pdfreq"><b>📄 PDF原文字要求：</b>' + esc(q.pdfReq) + '</div>' : '') +
+      (q.teachKey ? '<div class="pdfreq"><a href="#teach-' + esc(q.teachKey) + '">📚 没看懂？点这里看「' + esc(q.teachKey) + '」知识点精讲</a></div>' : '') + '</div>';
     if (q.oe && q.oe.length) {
       mh += '<div class="q-oe"><b>选项解析</b><ul>' + q.oe.map(function (x, i) {
         return "<li><b>" + String(q.o && q.o[i] ? q.o[i] : "").trim().charAt(0) + "</b>：" + esc(x) + "</li>";
@@ -2016,6 +2017,14 @@
     var sec = el("section", "pdf-orig"); sec.id = "pdf-original";
     sec.appendChild(el("h2", "", "📄 PDF原文字（老师知识要点原文）"));
     var pre = el("pre", "pdf-orig-text", ch.pdfOriginal); sec.appendChild(pre);
+    if (ch.teach) {
+      sec.appendChild(el("h3", "", "📚 知识点精讲（学明白再做）"));
+      Object.keys(ch.teach).forEach(function (k) {
+        var d = el("details", "pdf-teach"); d.id = "teach-" + k;
+        d.innerHTML = "<summary>📚 " + esc(k) + " · 知识点精讲</summary><pre class=\"pdf-orig-text\">" + esc(ch.teach[k]) + "</pre>";
+        sec.appendChild(d);
+      });
+    }
     return sec;
   }
   function renderChapterTest(cid, ch) {
