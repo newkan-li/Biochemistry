@@ -3796,7 +3796,7 @@
       c.appendChild(a); host.appendChild(c);
     });
   }
-  var PPT_CATS = [["绪论与分子基础", ["t-intro"]], ["蛋白质", ["t-aa", "t-primary", "t-struct1", "t-struct2", "t-struct_review", "t-protein_props"]], ["酶", ["t-enzyme_intro", "t-enzyme_kinetics", "t-enzyme_mech", "t-enzyme_reg", "t-ribozyme"]], ["核酸", ["t-nucleic_intro", "t-nucleic_struct", "t-nucleic_props", "t-nucleic_methods"]], ["维生素和辅酶", ["t-vitamins"]], ["复习", ["t-review12"]]];
+  var PPT_CATS = [["绪论与分子基础", ["t-intro"]], ["蛋白质", ["t-aa", "t-primary", "t-struct1", "t-struct2", "t-struct_review", "t-protein_props"]], ["酶", ["t-enzyme_intro", "t-enzyme_kinetics", "t-enzyme_mech", "t-enzyme_reg", "t-ribozyme"]], ["核酸", ["t-nucleic_intro", "t-nucleic_struct", "t-nucleic_props", "t-nucleic_methods"]], ["维生素和辅酶", ["t-vitamins"]], ["复习", ["t-review12", "t-enzyme-vit"]]];
   function renderPPTTestPage() {
     var host = document.getElementById("pptHost"); if (!host) return;
     host.innerHTML = "";
