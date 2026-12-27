@@ -33,12 +33,14 @@
   function setWrong(cid, arr) { jset(skey(cid, "wrong"), arr); }
 
   function addWrong(cid, entry) {
+    if (typeof refreshWrongFab === 'function') setTimeout(refreshWrongFab, 0);
     delete entry.chosen;
     var arr = wrongList(cid).filter(function (e) { return e.id !== entry.id; });
     arr.push(entry);
     setWrong(cid, arr);
   }
   function clearWrong(cid, id) {
+    if (typeof refreshWrongFab === 'function') setTimeout(refreshWrongFab, 0);
     setWrong(cid, wrongList(cid).filter(function (e) { return e.id !== id; }));
   }
 
@@ -1105,6 +1107,20 @@
     return item;
   }
 
+  function refreshWrongFab() {
+    var b = document.getElementById("wrongFabBtn"), cid = window.__wrongFabCid;
+    if (b && cid) b.textContent = "📕 错题本（" + wrongList(cid).length + "）";
+  }
+  function ensureWrongFab(cid, ch) {
+    window.__wrongFabCid = cid; window.__wrongFabCh = ch;
+    var b = document.getElementById("wrongFabBtn");
+    if (!b) {
+      b = el("button", "wrong-fab", "📕 错题本"); b.id = "wrongFabBtn";
+      b.onclick = function () { openWrongDrawer(window.__wrongFabCid, window.__wrongFabCh); };
+      document.body.appendChild(b);
+    }
+    refreshWrongFab();
+  }
   function openWrongDrawer(cid, ch) {
     var old = document.getElementById("wbd"); if (old) old.remove();
     var d = el("div", "statsbox"); d.id = "wbd";
@@ -2112,6 +2128,7 @@
     var sb = el("button", "navbtn", "📊 学习统计"); sb.onclick = function () { var host = document.getElementById("statsbox"); if (host) { renderStats(cid, ch, host); host.scrollIntoView({ behavior: "smooth" }); } }; bar.appendChild(sb);
     var eb = el("a", "navbtn", "⏱ 进入本章限时测试"); eb.href = (cid.indexOf("t-") === 0 ? (location.pathname.indexOf("/teacher/") >= 0 ? "../exam.html?ch=" : "exam.html?ch=") : "exam.html?ch=") + encodeURIComponent(cid); eb.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(eb);
     sec.appendChild(bar);
+    ensureWrongFab(cid, ch);
     var tshost = el("div", "statsbox chapter-test-stats");
     tshost.id = "chapter-test-stats";
     sec.appendChild(tshost);
