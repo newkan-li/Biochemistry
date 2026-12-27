@@ -1617,6 +1617,56 @@
     return box;
   }
 
+  var BC_TEACHER_CALC_EXTRA = {
+    "t-intro": {q:"将5 μL蛋白样品稀释至500 μL后测得浓度0.2 mg/mL，求原样品浓度。",a:"稀释100倍，原浓度=0.2×100=20 mg/mL。",kps:"稀释倍数100；20 mg/mL"},
+    "t-aa": {q:"甘氨酸pKa1=2.34、pKa2=9.60，计算其等电点pI。",a:"pI=(2.34+9.60)/2=5.97。",kps:"pI=(pKa1+pKa2)/2=5.97"},
+    "t-primary": {q:"某蛋白含2条肽链、共200个氨基酸残基，平均残基质量110，求其Mr。",a:"200×110=22000 Da（约22 kDa）。",kps:"Mr=残基数×平均残基质量=22000 Da"},
+    "t-struct1": {q:"某α螺旋长3.0 nm，每残基沿轴上升0.15 nm、每圈3.6残基，求残基数与圈数。",a:"残基数=3.0/0.15=20；圈数=20/3.6≈5.6圈。",kps:"20个残基；约5.6圈"},
+    "t-struct2": {q:"某球状蛋白Mr=60000，平均残基质量100，求残基数；若为全α螺旋，按0.15 nm/残基估算总长。",a:"60000/100=600个残基；600×0.15=90 nm。",kps:"600个残基；全α约90 nm"},
+    "t-struct_review": {q:"凝胶过滤柱Vt=120 mL、Vo=40 mL、Vi=80 mL，某蛋白Ve=80 mL，求Kav。",a:"Kav=(Ve−Vo)/Vi=(80−40)/80=0.5。",kps:"Kav=0.5，部分进入凝胶孔"},
+    "t-protein_props": {q:"某蛋白溶液100 mL含蛋白50 mg，求浓度；取1 mL稀释10倍后浓度多少？",a:"原浓度=50/100=0.5 mg/mL；稀释10倍后=0.05 mg/mL。",kps:"0.5 mg/mL；稀释后0.05 mg/mL"},
+    "t-enzyme_intro": {q:"某酶液2 mL含蛋白4 mg、总活力800 U，求比活力。",a:"比活力=800/4=200 U/mg。",kps:"比活力=总活力/总蛋白=200 U/mg"},
+    "t-enzyme_kinetics": {q:"某酶Km=5.0×10^-4 mol/L、Vmax=200 μmol·L^-1·min^-1，求[S]=Km时的反应速率v。",a:"[S]=Km时v=Vmax/2=100 μmol·L^-1·min^-1。",kps:"v=Vmax/2=100 μmol·L^-1·min^-1"},
+    "t-enzyme_mech": {q:"某酶[E]t=4.0 nmol/L、kcat=50 s^-1，求Vmax（μmol·L^-1·s^-1）。",a:"Vmax=kcat[E]t=50×4.0×10^-9 mol·L^-1·s^-1=0.20 μmol·L^-1·s^-1。",kps:"Vmax=kcat[E]t=0.20 μmol·L^-1·s^-1"},
+    "t-enzyme_reg": {q:"某别构酶Hill系数h=2、K0.5=10 μM，按Hill方程求[S]=30 μM时的Y。",a:"Y=30²/(10²+30²)=900/1000=0.90。",kps:"Hill方程；Y=0.90"},
+    "t-ribozyme": {q:"LDH由H、M亚基随机组成四聚体，H:M=1:1，求H2M2同工酶比例。",a:"组合数C(4,2)=6，概率=6×(1/2)^4=6/16=37.5%。",kps:"二项组合；H2M2占37.5%"},
+    "t-nucleic_intro": {q:"某双链DNA中A占20%，求T、G、C的百分比。",a:"A=T=20%；G+C=60%，故G=C=30%。",kps:"A=T=20%；G=C=30%"},
+    "t-nucleic_struct": {q:"某B-DNA含1000 bp，每圈10 bp、螺距3.4 nm，求螺旋圈数和总长。",a:"圈数=1000/10=100圈；总长=100×3.4=340 nm。",kps:"100圈；340 nm"},
+    "t-nucleic_props": {q:"某DNA样品GC含量为50%，按Tm=69.3+0.41×GC%估算Tm。",a:"Tm=69.3+0.41×50=89.8℃。",kps:"Tm=89.8℃"},
+    "t-nucleic_methods": {q:"PCR起始模板1000拷贝，25个循环、效率100%，理论产物为多少拷贝？",a:"1000×2^25≈3.36×10^10拷贝。",kps:"产物=起始×2^循环数≈3.36×10^10"},
+    "t-vitamins": {q:"每日摄入维生素B12 2.4 μg，若吸收率为50%，实际吸收多少ng？",a:"2.4 μg=2400 ng；2400×50%=1200 ng。",kps:"单位换算；吸收量1200 ng"},
+    "t-review12": {q:"某双链DNA中G占22%，求A的百分比。",a:"G=C=22%，A+T=56%，A=T=28%。",kps:"G=C=22%；A=T=28%"}
+  };
+  function ensureTeacherCalc(ch) {
+    if (!ch || String(ch.id || "").indexOf("t-") !== 0 || ch.__calcAdded) return; ch.__calcAdded = true;
+    var ex = BC_TEACHER_CALC_EXTRA[ch.id]; if (!ex) return;
+    ch.calc = ch.calc || [];
+    ch.calc.push({ id: "t_calc_extra_" + ch.id, type: "计算题", subtype: "计算", q: ex.q, a: ex.a, kps: ex.kps, kp: null, knowledge: ex.a, src: "老师PPT章节测试补充" });
+  }
+  function ensureTeacherExamStyle(ch) {
+    if (!ch || String(ch.id || "").indexOf("t-") !== 0 || ch.__examStyled) return; ch.__examStyled = true;
+    var arr = ch.mcq || [], target = 0;
+    arr.forEach(function (q) {
+      if (!q || !q.o || q.o.length < 2) return;
+      var mi = String(q.a || "").trim().toUpperCase().charCodeAt(0) - 65; if (mi < 0 || mi >= q.o.length) return;
+      var texts = q.o.map(function (x) { return String(x).replace(/^[A-D][.、．]\s*/, ""); });
+      var t = target % Math.min(4, texts.length); target++;
+      if (mi !== t) { var tmp = texts[t]; texts[t] = texts[mi]; texts[mi] = tmp; }
+      q.o = texts.map(function (x, i) { return String.fromCharCode(65 + i) + ". " + x; });
+      q.a = String.fromCharCode(65 + t);
+    });
+    try {
+      var mk = "biochem_teacherExamV2:" + ch.id;
+      if (localStorage.getItem(mk) !== "1") {
+        localStorage.removeItem(skey(ch.id, "mcq"));
+        var wl = jget(skey(ch.id, "wrong"), []), ids = {};
+        arr.forEach(function (q) { if (q && q.id) ids[q.id] = 1; });
+        if (Array.isArray(wl)) wl = wl.filter(function (e) { return !e || !ids[e.id]; });
+        jset(skey(ch.id, "wrong"), wl);
+        localStorage.setItem(mk, "1");
+      }
+    } catch (e) { }
+  }
   var CTS_TYPES = [["mcq", "选择题"], ["judge", "判断题"], ["fill", "填空题"], ["term", "名词解释"], ["short", "简答题"], ["calc", "论述/推导/计算"]];
   function chapterTestStatus(cid, q, kind) {
     if (kind === "mcq") {
@@ -1674,6 +1724,7 @@
     host.innerHTML = html;
   }
   function renderChapterTest(cid, ch) {
+    ensureTeacherExamStyle(ch); ensureTeacherCalc(ch);
     var counts = { mcq: (ch.mcq || []).length, judge: (ch.judge || []).length, fill: (ch.fill || []).length, short: (ch.short || []).length, calc: (ch.calc || []).length, term: (ch.term || []).length };
     var total = counts.mcq + counts.judge + counts.fill + counts.short + counts.calc + counts.term;
     if (!total) return null;
@@ -3450,6 +3501,7 @@
     return (window.MANIFEST || []).filter(function (m) { return String(m.id || "").indexOf("t-") === 0 && window.CHAPTERS && window.CHAPTERS[m.id]; });
   }
   function pptTeacherProgress(cid, ch) {
+    ensureTeacherExamStyle(ch); ensureTeacherCalc(ch);
     var total = 0, done = 0, ok = 0;
     ["mcq", "judge", "fill", "term", "short", "calc"].forEach(function (k) {
       (ch[k] || []).forEach(function (q) { var st = chapterTestStatus(cid, q, k); total++; if (st.done) { done++; if (st.ok) ok++; } });
