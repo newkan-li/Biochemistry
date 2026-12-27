@@ -506,7 +506,8 @@
     if (!q || q.slide == null) return "";
     var si = +q.slide;
     if (si < 0) return "";
-    return ' <a class="ppt-jump" href="ppt.html?ch=' + encodeURIComponent(cid) + "&slide=" + (si + 1) + "&back=" + encodeURIComponent(cid) + '" target="_blank" rel="noopener">📽 对应PPT</a>';
+    var _base = location.pathname.indexOf("/teacher/") >= 0 ? "" : "teacher/";
+    return ' <a class="ppt-jump" href="' + _base + 'ppt.html?ch=' + encodeURIComponent(cid) + "&slide=" + (si + 1) + "&back=" + encodeURIComponent(cid) + '" target="_blank" rel="noopener">📽 对应PPT</a>';
   }
   /* ================= MCQ ================= */
   function questionKnowledge(q, kind) {
@@ -1702,7 +1703,7 @@
     var gb = el("button", "navbtn", "📋 本章测试交卷判分"); gb.onclick = function () { mGradeAll(cid); }; bar.appendChild(gb);
     var wb = el("button", "navbtn", "📕 本章错题本"); wb.onclick = function () { openWrongDrawer(cid, ch); }; bar.appendChild(wb);
     var sb = el("button", "navbtn", "📊 学习统计"); sb.onclick = function () { var host = document.getElementById("statsbox"); if (host) { renderStats(cid, ch, host); host.scrollIntoView({ behavior: "smooth" }); } }; bar.appendChild(sb);
-    var eb = el("a", "navbtn", "⏱ 进入本章限时测试"); eb.href = (cid.indexOf("t-") === 0 ? "../exam.html?ch=" : "exam.html?ch=") + encodeURIComponent(cid); eb.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(eb);
+    var eb = el("a", "navbtn", "⏱ 进入本章限时测试"); eb.href = (cid.indexOf("t-") === 0 ? (location.pathname.indexOf("/teacher/") >= 0 ? "../exam.html?ch=" : "exam.html?ch=") : "exam.html?ch=") + encodeURIComponent(cid); eb.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(eb);
     sec.appendChild(bar);
     var tshost = el("div", "statsbox chapter-test-stats");
     tshost.id = "chapter-test-stats";
@@ -3500,7 +3501,7 @@
     } else host.appendChild(el("p", "empty", "本章暂无章节测试。"));
     var bar = el("div", "navbtns");
     var back = el("a", "navbtn", "← 返回老师PPT章节列表"); back.href = "ppt-tests.html"; back.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(back);
-    var full = el("a", "navbtn", "打开本章完整老师PPT教程 →"); full.href = cid + ".html"; full.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(full);
+    var full = el("a", "navbtn", "打开本章完整老师PPT教程 →"); full.href = (location.pathname.indexOf("/teacher/") >= 0 ? "" : "teacher/") + cid + ".html"; full.style.cssText = "width:auto;display:inline-block;text-decoration:none"; bar.appendChild(full);
     host.appendChild(bar);
   }
 
