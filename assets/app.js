@@ -547,11 +547,18 @@
   }
   function mcqIsMulti(q) { return !!mcqAnswerLetters(q); }
   function mcqLetterList(q) { return mcqAnswerLetters(q) || []; }
+  function appendPdfReq(box, q) {
+    if (!box || !q || !q.pdfReq) return;
+    var d = el("div", "pdfreq");
+    d.innerHTML = "<b>📄 PDF原要求：</b>" + esc(q.pdfReq);
+    box.appendChild(d);
+  }
   function renderMCQ(cid, q, idx) {
     var box = el("div", "q"); box.id = "q_" + q.id;
     var multi = mcqIsMulti(q);
     if (multi) box.classList.add("multi-q");
     box.appendChild(el("p", "qq", "第 " + idx + " 题 " + esc(cleanOCR(q.q)) + (q.mod ? '<span class="src">[' + esc(cleanOCR(q.mod)) + "]</span>" : "") + pptJump(cid, q)));
+    appendPdfReq(box, q);
     if (q.guide || q.formula) {
       var gd = el("details", "q-guide"); gd.open = true;
       gd.innerHTML = '<summary>📎 解题所需数据 / 公式</summary><div class="q-guidebody">' +
@@ -723,6 +730,7 @@
   function renderJudge(cid, q, idx) {
     var box = el("div", "q"); box.id = "q_" + q.id;
     box.appendChild(el("p", "qq", "第 " + idx + " 题（判断对错） " + esc(cleanOCR(q.q)) + pptJump(cid, q)));
+    appendPdfReq(box, q);
     var mbj = renderMethodBlock(q, "judge"); if (mbj) box.appendChild(mbj);
     var opts = el("div", "mcq");
     ["对", "错"].forEach(function (v) {
@@ -782,6 +790,7 @@
   function renderFill(cid, q, idx) {
     var box = el("div", "q"); box.id = "q_" + q.id;
     box.appendChild(el("p", "qq", "第 " + idx + " 题 " + esc(cleanOCR(q.q)) + pptJump(cid, q)));
+    appendPdfReq(box, q);
     var mbf = renderMethodBlock(q, "fill"); if (mbf) box.appendChild(mbf);
     var inp = el("input", "ans"); inp.placeholder = "输入答案（多个空用逗号分隔）"; box.appendChild(inp); box.appendChild(attachVoice(cid, inp));
     var bar = el("div", "self");
@@ -844,6 +853,7 @@
       if (q.e) answerHTML += '<div class="q-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e) + "</div></div>";
     }
     box.appendChild(el("p", "qq", title + pptJump(cid, q)));
+    appendPdfReq(box, q);
     if (q.guide || q.formula) {
       var gd = el("details", "cp-guide");
       gd.open = true;
@@ -1275,6 +1285,7 @@
     else return null;
     var box = el("div", "checkpoint");
     box.appendChild(el("div", "cp-h", "🎯 本页自测（选做，不计入已读）" + (slide && slide.check && slide.check.src ? " · " + slide.check.src : "")));
+    appendPdfReq(box, q);
     if (q.img) { var cimg = el("img", "cp-img"); cimg.src = q.img; cimg.alt = "题目配图"; cimg.loading = "lazy"; box.appendChild(cimg); }
     if (q.guide) {
       var gd = el("details", "cp-guide");
