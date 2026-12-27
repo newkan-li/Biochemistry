@@ -698,8 +698,10 @@
       if (b.dataset.l === chosen) b.classList.add("sel");
     });
     var res = box._res; res.style.display = "block";
-    var mh = (ok ? '<span class="ok">✔ 正确</span>' : '<span class="no">✘ 错误</span>（正确答案：<b>' + esc(correct) + "</b>）") +
-      '<div class="q-exp"><b>解析</b><div class="anspts">' + fmtExp(q.e || "") + "</div></div>";
+    function optText(letter) { var arr = q.o || []; for (var i = 0; i < arr.length; i++) if (String(arr[i]).trim().charAt(0) === String(letter)) return String(arr[i]).trim(); return String(letter); }
+    var mh = (ok ? '<span class="ok">✔ 回答正确</span>' : '<span class="no">✘ 回答错误</span>') +
+      '<div class="q-exp"><div><b>你的选择：</b>' + esc(optText(chosen)) + '</div><div><b>正确答案：</b>' + esc(optText(correct)) + '</div><b>解析思路：</b><div class="anspts">' + fmtExp(q.e || "") + '</div>' +
+      (q.pdfReq ? '<div class="pdfreq"><b>📄 PDF原文字要求：</b>' + esc(q.pdfReq) + '</div>' : '') + '</div>';
     if (q.oe && q.oe.length) {
       mh += '<div class="q-oe"><b>选项解析</b><ul>' + q.oe.map(function (x, i) {
         return "<li><b>" + String(q.o && q.o[i] ? q.o[i] : "").trim().charAt(0) + "</b>：" + esc(x) + "</li>";
