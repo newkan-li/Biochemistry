@@ -1731,16 +1731,16 @@
   var BC_TEACHER_MCQ_OVERRIDE = {
     "t-review12": [
       {id:"t-rev12_ch_mcq_1",q:"组成蛋白质和核酸的基本单位分别是（　）",o:["A. 氨基酸/核苷酸","B. 核苷酸/氨基酸","C. 单糖/脂肪酸","D. 氨基酸/单糖"],a:"A",e:"蛋白质基本单位为氨基酸，核酸基本单位为核苷酸。"},
-      {id:"t-rev12_ch_mcq_2",q:"关于肽键，正确的是（　）",o:["A. 两α-羧基缩合","B. C—N部分双键六原子平面","C. 可自由旋转","D. 两α-氨基缩合"],a:"B",e:"肽键C—N具有部分双键性质，与周围6个原子共肽平面。"},
-      {id:"t-rev12_ch_mcq_3",q:"维持蛋白质三级结构的主要作用力是（　）",o:["A. 肽键","B. 磷酸二酯键","C. 疏水/氢键/盐键/范德华","D. 糖苷键"],a:"C",e:"三级结构主要由疏水作用、氢键、盐键和范德华力维持。"},
-      {id:"t-rev12_ch_mcq_4",q:"关于DNA与RNA的化学组成，正确的是（　）",o:["A. DNA核糖T/RNA脱氧U","B. 都含脱氧核糖","C. 都含U","D. DNA脱氧T/RNA核糖U"],a:"D",e:"DNA含脱氧核糖和T，RNA含核糖和U。"},
-      {id:"t-rev12_ch_mcq_5",q:"B-DNA碱基对之间横向稳定主要靠（　）",o:["A. 氢键","B. 磷酸二酯键","C. 肽键","D. 二硫键"],a:"A",e:"碱基对之间通过氢键配对维持横向稳定。"},
-      {id:"t-rev12_ch_mcq_6",q:"DNA复制、转录、翻译的共同点是（　）",o:["A. 都需DNA聚合酶","B. 都5′→3′合成链","C. 都以DNA为模板","D. 都产DNA"],a:"B",e:"复制、转录和翻译中核酸链均按5′→3′方向合成。"},
-      {id:"t-rev12_ch_mcq_7",q:"真核mRNA 5′帽和3′polyA尾的主要功能是（　）",o:["A. 核糖体骨架","B. 转运氨基酸","C. 保护/出核/翻译","D. 催化肽键"],a:"C",e:"帽子和polyA尾保护mRNA、促进出核和翻译。"},
-      {id:"t-rev12_ch_mcq_8",q:"tRNA中识别mRNA密码子的部位是（　）",o:["A. 3′-CCA","B. D环","C. TψC环","D. 反密码子环"],a:"D",e:"tRNA反密码子环识别mRNA密码子。"},
-      {id:"t-rev12_ch_mcq_9",q:"关于蛋白质变性，正确的是（　）",o:["A. 高级破坏/共价不断/失活","B. 破坏肽键","C. 一级结构改变","D. 一定复性"],a:"A",e:"变性破坏高级结构，共价键不断裂，生物活性丧失，不一定能复性。"},
-      {id:"t-rev12_ch_mcq_10",q:"分离纯化蛋白质和核酸的共同原则是（　）",o:["A. 仅颜色","B. 电荷/大小/溶解/亲和","C. 仅分子量","D. 仅pI"],a:"B",e:"分离纯化常利用电荷、大小、溶解度和亲和力等差异。"},
-      {id:"t-rev12_add_mcq_1",q:"下列实验与结论对应正确的是（　）",o:["A. Avery蛋白/Hershey DNA未进","B. Griffith DNA","C. Avery DNA转化/Hershey DNA进入","D. Avery RNA/Hershey蛋白进入"],a:"C",e:"Avery证明DNA是转化因子，Hershey-Chase证明DNA进入细菌。"}
+      {id:"t-rev12_ch_mcq_2",q:"关于肽键，正确的是（　）",o:["A. 由两个α-羧基脱去一分子水缩合而成","B. C—N具部分双键，六原子共肽平面","C. 肽键可自由旋转，不具平面刚性结构","D. 由两个α-氨基脱去一分子水缩合而成"],a:"B",e:"肽键C—N具有部分双键性质，与周围6个原子共肽平面。"},
+      {id:"t-rev12_ch_mcq_3",q:"维持蛋白质三级结构的主要作用力是（　）",o:["A. 肽键（维持一级结构的主链共价键）","B. 磷酸二酯键（核酸主链的共价键）","C. 疏水作用、氢键、盐键及范德华力","D. 糖苷键（糖与碱基之间的连接键）"],a:"C",e:"三级结构主要由疏水作用、氢键、盐键和范德华力维持。"},
+      {id:"t-rev12_ch_mcq_4",q:"关于DNA与RNA的化学组成，正确的是（　）",o:["A. DNA含核糖和T，RNA含脱氧核糖和U","B. DNA和RNA都含脱氧核糖与胸腺嘧啶","C. DNA和RNA都含核糖与尿嘧啶","D. DNA含脱氧核糖和T，RNA含核糖和U"],a:"D",e:"DNA含脱氧核糖和T，RNA含核糖和U。"},
+      {id:"t-rev12_ch_mcq_5",q:"B-DNA碱基对之间横向稳定主要靠（　）",o:["A. 氢键（碱基对间）","B. 磷酸二酯键（主链）","C. 肽键（氨基酸间）","D. 二硫键（侧链间）"],a:"A",e:"碱基对之间通过氢键配对维持横向稳定。"},
+      {id:"t-rev12_ch_mcq_6",q:"DNA复制、转录、翻译的共同点是（　）",o:["A. 都需要DNA聚合酶催化链延伸","B. 核酸链都按5′→3′方向合成","C. 都以DNA单链为模板合成","D. 都以dNTP为原料合成DNA"],a:"B",e:"复制、转录和翻译中核酸链均按5′→3′方向合成。"},
+      {id:"t-rev12_ch_mcq_7",q:"真核mRNA 5′帽和3′polyA尾的主要功能是（　）",o:["A. 构成核糖体骨架并催化肽键形成","B. 转运活化氨基酸到核糖体A位","C. 保护mRNA、促进出核和翻译","D. 参与DNA复制并维持染色体稳定"],a:"C",e:"帽子和polyA尾保护mRNA、促进出核和翻译。"},
+      {id:"t-rev12_ch_mcq_8",q:"tRNA中识别mRNA密码子的部位是（　）",o:["A. 3′-CCA氨基酸臂","B. D环及可变环","C. TψC环及氨基酸臂","D. 反密码子环"],a:"D",e:"tRNA反密码子环识别mRNA密码子。"},
+      {id:"t-rev12_ch_mcq_9",q:"关于蛋白质变性，正确的是（　）",o:["A. 高级结构破坏，共价键不断，活性丧失","B. 破坏全部肽键，生成游离氨基酸和小肽","C. 一级结构改变，氨基酸排列顺序变化","D. 变性后一定能复性并完全恢复生物活性"],a:"A",e:"变性破坏高级结构，共价键不断裂，生物活性丧失，不一定能复性。"},
+      {id:"t-rev12_ch_mcq_10",q:"分离纯化蛋白质和核酸的共同原则是（　）",o:["A. 只按颜色深浅分离，不看电荷与大小","B. 按电荷、大小、溶解度、亲和力分离","C. 只按分子量大小排序，不看溶解度","D. 只按pI沉淀分离，不看电荷与大小"],a:"B",e:"分离纯化常利用电荷、大小、溶解度和亲和力等差异。"},
+      {id:"t-rev12_add_mcq_1",q:"下列实验与结论对应正确的是（　）",o:["A. Avery证明蛋白质为转化因子，Hershey证明DNA未进入","B. Griffith证明DNA为遗传物质，Avery证明蛋白质进入","C. Avery证明DNA为转化因子，Hershey证明DNA进入","D. Avery证明RNA为转化因子，Hershey证明蛋白质进入"],a:"C",e:"Avery证明DNA是转化因子，Hershey-Chase证明DNA进入细菌。"}
     ],
     "t-vitamins": [
       {id:"t-vit_ch_mcq_1",q:"维生素分类的主要依据是（　）",o:["A. 溶解性","B. 分子量","C. 含氮/金属","D. 颜色"],a:"A",e:"维生素按溶解性分为脂溶性和水溶性。"},
@@ -2006,7 +2006,8 @@
     var ovm = BC_TEACHER_MCQ_OVERRIDE[ch.id];
     if (ovm) {
       arr.forEach(function (q) { ovm.forEach(function (r) { if (r.id === q.id) Object.assign(q, r); }); });
-    } else arr.forEach(function (q) {
+    }
+    if (!ovm || ch.id === "t-review12") arr.forEach(function (q) {
       if (!q || !q.o || q.o.length < 2) return;
       var mi = String(q.a || "").trim().toUpperCase().charCodeAt(0) - 65; if (mi < 0 || mi >= q.o.length) return;
       var texts = q.o.map(function (x) { return String(x).replace(/^[A-D][.、．]\s*/, ""); });
@@ -2016,7 +2017,7 @@
       q.a = String.fromCharCode(65 + t);
     });
     try {
-      var mk = "biochem_teacherExamV2:" + ch.id;
+      var mk = "biochem_teacherExamV" + (ch.id === "t-review12" ? "3" : "2") + ":" + ch.id;
       if (localStorage.getItem(mk) !== "1") {
         localStorage.removeItem(skey(ch.id, "mcq"));
         var wl = jget(skey(ch.id, "wrong"), []), ids = {};
