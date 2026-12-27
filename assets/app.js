@@ -1644,6 +1644,21 @@
     ch.calc.push({ id: "t_calc_extra_" + ch.id, type: "计算题", subtype: "计算", q: ex.q, a: ex.a, kps: ex.kps, kp: null, knowledge: ex.a, src: "老师PPT章节测试补充" });
   }
   var BC_TEACHER_MCQ_OVERRIDE = {
+    "t-nucleic_props": [
+      {id:"t-nprop_ch_mcq_1",q:"核酸紫外最大吸收峰约为（　）",o:["A. 220nm","B. 260nm","C. 280nm","D. 300nm"],a:"B",e:"核酸碱基共轭环在260nm附近有最大紫外吸收。"},
+      {id:"t-nprop_ch_mcq_2",q:"纯DNA和纯RNA的A260/A280通常分别是（　）",o:["A. >1.8/约2.0","B. <1.0/1.0","C. 0.5/0.5","D. 3.0/3.0"],a:"A",e:"纯DNA A260/A280通常>1.8，纯RNA约2.0。"},
+      {id:"t-nprop_ch_mcq_3",q:"DNA变性时正确变化是（　）",o:["A. A260降/黏升","B. A260不变/黏不变","C. A260升/黏降","D. 共价键断裂"],a:"C",e:"变性时碱基暴露产生增色效应，A260升高；双链解开黏度下降。"},
+      {id:"t-nprop_ch_mcq_4",q:"关于Tm，正确的是（　）",o:["A. 完全降解温度","B. 与GC负相关","C. 与离子强度无关","D. 双螺旋失去一半的温度"],a:"D",e:"Tm是DNA双螺旋解链一半时的温度，与GC含量和离子强度正相关。"},
+      {id:"t-nprop_ch_mcq_5",q:"双链DNA热变性后缓慢冷却可发生（　）",o:["A. 复性/退火","B. 降解","C. 甲基化","D. 复制"],a:"A",e:"缓慢冷却使互补单链重新配对，发生复性/退火。"},
+      {id:"t-nprop_ch_mcq_6",q:"RNA比DNA更易被碱水解的原因是（　）",o:["A. RNA含脱氧核糖","B. RNA核糖2′-OH成环","C. RNA无磷酸","D. RNA为双链"],a:"B",e:"RNA核糖2′-OH可参与形成环核苷酸中间物，易被碱水解。"},
+      {id:"t-nprop_ch_mcq_7",q:"地衣酚法和二苯胺法分别鉴定（　）",o:["A. DNA/RNA","B. 蛋白质/核酸","C. RNA/DNA","D. 糖/脂"],a:"C",e:"地衣酚法测RNA，二苯胺法测DNA。"},
+      {id:"t-nprop_ch_mcq_8",q:"Southern blot和Northern blot分别检测（　）",o:["A. RNA/DNA","B. 蛋白/DNA","C. 蛋白/RNA","D. DNA/RNA"],a:"D",e:"Southern blot检测DNA，Northern blot检测RNA。"},
+      {id:"t-nprop_ch_mcq_9",q:"核酸在生理pH下带负电主要是因为（　）",o:["A. 磷酸基pI约1.5","B. 碱基带负电","C. 核糖OH带负电","D. 核酸为中性"],a:"A",e:"核酸磷酸基酸性强(pI约1.5)，生理pH下解离带负电。"},
+      {id:"t-nprop_ch_mcq_10",q:"关于复性Cot值，正确的是（　）",o:["A. Cot1/2越大越快","B. Cot=C0×t且Cot1/2越小越快","C. 与起始浓度无关","D. 只用于蛋白质"],a:"B",e:"Cot=C0×t，Cot1/2越小表示复性越快、序列复杂度越低。"},
+      {id:"t-nprop_add_mcq_1",q:"地衣酚法测定RNA生成的颜色是（　）",o:["A. 蓝色","B. 橙红色","C. 绿色","D. 紫色沉淀"],a:"C",e:"核糖与地衣酚在强酸加热下生成绿色化合物。"},
+      {id:"t-nprop_add_mcq_2",q:"蛇毒磷酸二酯酶从3′端水解生成（　）",o:["A. 3′-核苷酸","B. 2′-核苷酸","C. 只有核苷","D. 5′-核苷酸"],a:"D",e:"蛇毒磷酸二酯酶从3′端逐个水解，生成5′-核苷酸。"},
+      {id:"t-nprop_add_mcq_3",q:"有利于核酸复性的条件是（　）",o:["A. 缓慢冷却/适当盐温","B. 急冷搅拌","C. 强碱加热","D. 尿素高温"],a:"A",e:"缓慢冷却、适当离子强度和适当温度有利于互补链复性。"}
+    ],
     "t-nucleic_struct": [
       {id:"t-nstruct_ch_mcq_1",q:"核酸的基本结构单位是（　）",o:["A. 核苷","B. 核苷酸","C. 碱基","D. 磷酸"],a:"B",e:"核苷酸是核酸的基本结构单位。"},
       {id:"t-nstruct_ch_mcq_2",q:"DNA与RNA在化学组成上的主要区别是（　）",o:["A. DNA脱氧核糖T/RNA核糖U","B. DNA核糖U/RNA脱氧核糖T","C. DNA不含A","D. DNA不含磷酸"],a:"A",e:"DNA含脱氧核糖和胸腺嘧啶，RNA含核糖和尿嘧啶。"},
