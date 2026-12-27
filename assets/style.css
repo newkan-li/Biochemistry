@@ -19,7 +19,7 @@ header.top p{color:var(--sub);font-size:14px;margin:8px 0 0}
 .card a.go:hover{opacity:.9}
 .prog{height:8px;background:#eef2f8;border-radius:6px;overflow:hidden;margin-top:4px}
 .prog>i{display:block;height:100%;background:var(--ok);width:0}
-.pdf-orig-text{white-space:pre-wrap;line-height:1.75;background:#fbfcfd;border:1px solid #dfe5ef;border-radius:10px;padding:14px;font-family:inherit;font-size:13.5px;overflow:auto}.pdfreq{font-size:12.5px;color:#46566e;background:#f5f8fc;border-left:3px solid #b8860b;padding:5px 8px;margin:4px 0;border-radius:6px}html[data-theme="dark"] .pdf-orig-text{background:#1b222b;color:#d7dee8;border-color:#333d49}html[data-theme="dark"] .pdfreq{background:#1b222b;color:#c7d2e3;border-left-color:#d9a441}html[data-theme="sepia"] .pdf-orig-text{background:#faf3e0;color:#3b3226;border-color:#e4ddcd}footer{color:var(--sub);font-size:12.5px;text-align:center;margin-top:36px}
+.pdf-orig-text{white-space:pre-wrap;line-height:1.75;background:#fbfcfd;border:1px solid #dfe5ef;border-radius:10px;padding:14px;font-family:inherit;font-size:13.5px;overflow:auto}.pdfreq{font-size:12.5px;color:#46566e;background:#f5f8fc;border-left:3px solid #b8860b;padding:5px 8px;margin:4px 0;border-radius:6px}html[data-theme="dark"] .pdf-orig-text{background:#1b222b !important;color:#d7dee8 !important;border-color:#333d49 !important}html[data-theme="dark"] .pdfreq{background:#1b222b !important;color:#c7d2e3 !important;border-left-color:#d9a441 !important}html[data-theme="sepia"] .pdf-orig-text{background:#faf3e0;color:#3b3226;border-color:#e4ddcd}footer{color:var(--sub);font-size:12.5px;text-align:center;margin-top:36px}
 
 /* chapter layout */
 .layout{display:flex;align-items:flex-start}
