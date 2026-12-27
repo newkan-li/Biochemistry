@@ -1644,6 +1644,21 @@
     ch.calc.push({ id: "t_calc_extra_" + ch.id, type: "计算题", subtype: "计算", q: ex.q, a: ex.a, kps: ex.kps, kp: null, knowledge: ex.a, src: "老师PPT章节测试补充" });
   }
   var BC_TEACHER_MCQ_OVERRIDE = {
+    "t-enzyme_kinetics": [
+      {id:"t-ekin_ch_mcq_1",q:"米氏方程中Km是指（　）",o:["A. 达Vmax的底物浓度","B. v=Vmax/2的底物浓度","C. 饱和时酶浓度","D. 抑制剂浓度"],a:"B",e:"Km是反应速率达到Vmax一半时的底物浓度。"},
+      {id:"t-ekin_ch_mcq_2",q:"[S]≫Km时酶促反应速率接近（　）",o:["A. Km","B. 0","C. Vmax零级","D. kcat/Km"],a:"C",e:"底物远过量时酶被饱和，反应速率接近Vmax，表现为零级反应。"},
+      {id:"t-ekin_ch_mcq_3",q:"竞争性抑制的特点是（　）",o:["A. Km增/Vmax不变","B. Km不变/Vmax降","C. 均降低","D. 均升高"],a:"A",e:"竞争性抑制剂使Km增大、Vmax不变，增加底物可解除。"},
+      {id:"t-ekin_ch_mcq_4",q:"非竞争性抑制的特点是（　）",o:["A. Km增/Vmax不变","B. Km降/Vmax降","C. 均不变","D. Km不变/Vmax降"],a:"D",e:"非竞争性抑制Km不变、Vmax降低。"},
+      {id:"t-ekin_ch_mcq_5",q:"反竞争性抑制的特点是（　）",o:["A. Km增/Vmax不变","B. Km降/Vmax降","C. 均不变","D. Km降/Vmax不变"],a:"B",e:"反竞争性抑制使Km和Vmax均降低。"},
+      {id:"t-ekin_ch_mcq_6",q:"Lineweaver-Burk图横、纵截距分别是（　）",o:["A. 1/Km、1/Vmax","B. -Km、Vmax","C. -1/Km、1/Vmax","D. Km、Vmax"],a:"C",e:"双倒数图横截距为-1/Km，纵截距为1/Vmax。"},
+      {id:"t-ekin_ch_mcq_7",q:"有机磷农药DIPF抑制乙酰胆碱酯酶属于（　）",o:["A. 竞争可逆","B. 活性中心外可逆","C. 只结合ES可逆","D. 共价不可逆"],a:"D",e:"DIPF与活性中心Ser共价结合，属于不可逆抑制。"},
+      {id:"t-ekin_ch_mcq_8",q:"青霉素抑制细菌转肽酶的方式是（　）",o:["A. 底物类似物不可逆失活","B. 竞争可逆","C. 只结合ES可逆","D. 变性剂"],a:"A",e:"青霉素作为底物类似物与转肽酶共价结合，使酶不可逆失活。"},
+      {id:"t-ekin_ch_mcq_9",q:"关于pH对酶活性的影响，正确的是（　）",o:["A. 越高活性越高","B. 只影响底物","C. 各有最适pH影响解离","D. 所有酶pH7"],a:"C",e:"每种酶有最适pH，pH影响酶和底物的解离状态。"},
+      {id:"t-ekin_ch_mcq_10",q:"磺胺药抗菌的机制是（　）",o:["A. 抑制转肽酶","B. 竞争二氢蝶酸合成酶","C. 抑制旋转酶","D. 不可逆蛋白酶"],a:"B",e:"磺胺与PABA结构类似，竞争抑制二氢蝶酸合成酶。"},
+      {id:"t-ekin_add_mcq_1",q:"温度升高时酶促反应速率通常（　）",o:["A. 先升后降变性","B. 一直升高","C. 一直下降","D. 与温度无关"],a:"A",e:"温度升高先加快反应，超过最适温度后酶变性，速率下降。"},
+      {id:"t-ekin_add_mcq_2",q:"Eadie-Hofstee图斜率是（　）",o:["A. Km/Vmax","B. 1/Vmax","C. Vmax","D. -Km"],a:"D",e:"Eadie-Hofstee以v对v/[S]作图，斜率为-Km。"},
+      {id:"t-ekin_add_mcq_3",q:"关于多底物酶反应，正确的是（　）",o:["A. 都简单米氏","B. 无协同效应","C. 有序/随机/乒乓","D. 不需辅因子"],a:"C",e:"多底物反应可表现为有序顺序、随机顺序或乒乓机制。"}
+    ],
     "t-enzyme_intro": [
       {id:"t-eintro_ch_mcq_1",q:"酶与一般化学催化剂的共同点是（　）",o:["A. 降低活化能不改变平衡","B. 改变化学平衡","C. 本质都是蛋白","D. 需高温高压"],a:"A",e:"催化剂降低反应活化能，不改变化学平衡常数。"},
       {id:"t-eintro_ch_mcq_2",q:"全酶由（　）组成",o:["A. 仅酶蛋白","B. 酶蛋白+辅助因子","C. 仅辅酶","D. 核酸+蛋白"],a:"B",e:"全酶=酶蛋白(脱辅酶)+辅助因子。"},
