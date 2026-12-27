@@ -1644,6 +1644,23 @@
     ch.calc.push({ id: "t_calc_extra_" + ch.id, type: "计算题", subtype: "计算", q: ex.q, a: ex.a, kps: ex.kps, kp: null, knowledge: ex.a, src: "老师PPT章节测试补充" });
   }
   var BC_TEACHER_MCQ_OVERRIDE = {
+    "t-nucleic_struct": [
+      {id:"t-nstruct_ch_mcq_1",q:"核酸的基本结构单位是（　）",o:["A. 核苷","B. 核苷酸","C. 碱基","D. 磷酸"],a:"B",e:"核苷酸是核酸的基本结构单位。"},
+      {id:"t-nstruct_ch_mcq_2",q:"DNA与RNA在化学组成上的主要区别是（　）",o:["A. DNA脱氧核糖T/RNA核糖U","B. DNA核糖U/RNA脱氧核糖T","C. DNA不含A","D. DNA不含磷酸"],a:"A",e:"DNA含脱氧核糖和胸腺嘧啶，RNA含核糖和尿嘧啶。"},
+      {id:"t-nstruct_ch_mcq_3",q:"B-DNA双螺旋的几何参数是（　）",o:["A. 直径1nm/12bp","B. 左手/11bp","C. 直径2nm/10bp/3.4nm","D. 直径3nm/8bp"],a:"C",e:"B-DNA直径约2nm，每圈约10bp，螺距约3.4nm。"},
+      {id:"t-nstruct_ch_mcq_4",q:"DNA双螺旋中碱基间的氢键配对是（　）",o:["A. A-T三/G-C两","B. A-G/T-C","C. 全部两个","D. A-T两/G-C三"],a:"D",e:"A与T形成两个氢键，G与C形成三个氢键。"},
+      {id:"t-nstruct_ch_mcq_5",q:"核小体核心颗粒中DNA缠绕方式和长度约为（　）",o:["A. 左手1.8圈146bp","B. 右手1.8圈146bp","C. 左手1圈200bp","D. 右手2圈300bp"],a:"A",e:"DNA以左手超螺旋缠绕组蛋白八聚体约1.8圈，核心约146bp。"},
+      {id:"t-nstruct_ch_mcq_6",q:"tRNA的二级结构是（　）",o:["A. 双螺旋","B. 倒L形","C. 三叶草形","D. β-折叠"],a:"C",e:"tRNA二级结构为三叶草形。"},
+      {id:"t-nstruct_ch_mcq_7",q:"tRNA 3′端的序列和功能是（　）",o:["A. 5′-CCA识别密码子","B. 3′-polyA稳定mRNA","C. 5′帽子起始翻译","D. 3′-CCA接受氨基酸"],a:"D",e:"tRNA 3′端为CCA序列，末端腺苷酸接受活化氨基酸。"},
+      {id:"t-nstruct_ch_mcq_8",q:"真核成熟mRNA 5′端和3′端修饰分别是（　）",o:["A. 5′-polyA/3′-帽","B. 5′-帽/3′-polyA","C. 均polyA","D. 均帽"],a:"B",e:"真核mRNA 5′端加帽，3′端加polyA尾。"},
+      {id:"t-nstruct_ch_mcq_9",q:"DNA超螺旋的拓扑关系是（　）",o:["A. L=T+W","B. L=T−W","C. T=L+W","D. W=L+T"],a:"A",e:"DNA拓扑关系为L=T+W（连环数=扭转数+超螺旋数）。"},
+      {id:"t-nstruct_ch_mcq_10",q:"tRNA三级结构呈（　）",o:["A. 三叶草形","B. 双螺旋","C. 线团","D. 倒L形"],a:"D",e:"tRNA三级结构呈倒L形。"},
+      {id:"t-nstruct_add_mcq_1",q:"关于A-DNA、B-DNA和Z-DNA，正确的是（　）",o:["A. 均为右手","B. Z最粗10bp","C. A右手粗短/B右手/Z左手","D. B左手锯齿12bp"],a:"C",e:"A-DNA右手粗短，B-DNA右手，Z-DNA左手。"},
+      {id:"t-nstruct_add_mcq_2",q:"tRNA中常见的稀有碱基类型是（　）",o:["A. 甲基化/假尿嘧啶","B. A/T/G","C. C/G/A","D. 只有U/T"],a:"A",e:"tRNA含甲基化碱基、假尿嘧啶等稀有碱基。"},
+      {id:"t-nstruct_add_mcq_3",q:"环腺苷酸(cAMP)的生成方式是（　）",o:["A. AMP磷酸化","B. ATP环化","C. GTP水解","D. RNA水解"],a:"B",e:"ATP在腺苷酸环化酶催化下环化生成cAMP。"},
+      {id:"t-nstruct_add_mcq_4",q:"NAD+和FAD的化学本质都属于（　）",o:["A. 单纯蛋白","B. 多糖","C. 含核苷酸辅酶","D. 脂质"],a:"C",e:"NAD+和FAD都是含核苷酸的辅酶/辅基。"},
+      {id:"t-nstruct_add_mcq_5",q:"真核基因组重复序列的主要类型包括（　）",o:["A. 仅编码序列","B. 仅内含子","C. 仅启动子","D. 单一/中等/高度重复"],a:"D",e:"真核基因组重复序列分为单一序列、中等重复序列和高度重复序列。"}
+    ],
     "t-nucleic_intro": [
       {id:"t-nint_ch_mcq_1",q:"最早从白细胞核中分离出核素的科学家是（　）",o:["A. Miescher","B. Watson","C. Crick","D. Chargaff"],a:"A",e:"Miescher最早从白细胞核中分离出核素。"},
       {id:"t-nint_ch_mcq_2",q:"真核细胞中DNA主要分布在（　）",o:["A. 细胞质","B. 核染色体","C. 高尔基体","D. 溶酶体"],a:"B",e:"真核DNA主要分布于细胞核染色体。"},
