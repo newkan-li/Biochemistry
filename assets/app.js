@@ -1644,6 +1644,20 @@
     ch.calc.push({ id: "t_calc_extra_" + ch.id, type: "计算题", subtype: "计算", q: ex.q, a: ex.a, kps: ex.kps, kp: null, knowledge: ex.a, src: "老师PPT章节测试补充" });
   }
   var BC_TEACHER_MCQ_OVERRIDE = {
+    "t-nucleic_intro": [
+      {id:"t-nint_ch_mcq_1",q:"最早从白细胞核中分离出核素的科学家是（　）",o:["A. Miescher","B. Watson","C. Crick","D. Chargaff"],a:"A",e:"Miescher最早从白细胞核中分离出核素。"},
+      {id:"t-nint_ch_mcq_2",q:"真核细胞中DNA主要分布在（　）",o:["A. 细胞质","B. 核染色体","C. 高尔基体","D. 溶酶体"],a:"B",e:"真核DNA主要分布于细胞核染色体。"},
+      {id:"t-nint_ch_mcq_3",q:"绝大多数原核生物的染色体DNA是（　）",o:["A. 线型单链","B. 环状单链","C. 环状双链","D. 线型双链"],a:"C",e:"原核生物染色体DNA通常为环状双链。"},
+      {id:"t-nint_ch_mcq_4",q:"类病毒与病毒的主要区别是（　）",o:["A. DNA+蛋白","B. 具细胞结构","C. 仅蛋白质","D. 环状ssRNA无外壳"],a:"D",e:"类病毒仅含小分子环状单链RNA，无蛋白外壳。"},
+      {id:"t-nint_ch_mcq_5",q:"Avery转化实验证明（　）",o:["A. 蛋白质是遗传物质","B. RNA是遗传物质","C. DNA是转化因子","D. 多糖是遗传物质"],a:"C",e:"Avery等证明DNA是转化因子，即遗传物质。"},
+      {id:"t-nint_ch_mcq_6",q:"Hershey-Chase实验中进入细菌的是（　）",o:["A. 35S蛋白质外壳","B. 32P标记DNA","C. 蛋白质和DNA","D. 多糖"],a:"B",e:"32P标记的噬菌体DNA进入细菌，35S蛋白质留在外壳。"},
+      {id:"t-nint_ch_mcq_7",q:"关于RNA功能，错误的是（　）",o:["A. mRNA为模板","B. tRNA转运氨基酸","C. rRNA构成核糖体","D. RNA不能催化"],a:"D",e:"RNA既可作遗传物质，也可具催化功能（核酶）。"},
+      {id:"t-nint_ch_mcq_8",q:"snRNA的主要功能是（　）",o:["A. 参与前体mRNA剪接","B. 核糖体骨架","C. 转运氨基酸","D. 储存遗传信息"],a:"A",e:"snRNA参与mRNA前体剪接。"},
+      {id:"t-nint_ch_mcq_9",q:"基因的分子定义是（　）",o:["A. 任意DNA片段","B. DNA上有特定功能片段","C. 具催化功能蛋白质","D. RNA聚合酶"],a:"B",e:"基因是DNA上一段具有特定功能的片段。"},
+      {id:"t-nint_ch_mcq_10",q:"下列属于中心法则信息流的是（　）",o:["A. 蛋白质→DNA","B. 蛋白质→RNA","C. DNA复制/转录/翻译","D. 多糖→DNA"],a:"C",e:"中心法则包括DNA复制、转录和翻译。"},
+      {id:"t-nint_add_mcq_1",q:"参与前体mRNA剪接的RNA是（　）",o:["A. rRNA","B. tRNA","C. vRNA","D. snRNA"],a:"D",e:"snRNA参与前体mRNA剪接。"},
+      {id:"t-nint_add_mcq_2",q:"关于类病毒，正确的是（　）",o:["A. 环状ssRNA无外壳","B. DNA+蛋白外壳","C. 原核细胞","D. 仅蛋白质"],a:"A",e:"类病毒仅含小分子环状单链RNA，无蛋白外壳。"}
+    ],
     "t-ribozyme": [
       {id:"t-ribo_ch_mcq_1",q:"核酶的化学本质是（　）",o:["A. 蛋白质","B. RNA","C. DNA","D. 多糖"],a:"B",e:"核酶是具催化功能的RNA。"},
       {id:"t-ribo_ch_mcq_2",q:"四膜虫rRNA前体的自我剪接属于（　）",o:["A. 顺式核酶","B. 反式蛋白酶","C. 限制酶切割","D. 逆转录"],a:"A",e:"四膜虫rRNA前体自我剪接属于顺式作用的核酶。"},
