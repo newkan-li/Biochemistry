@@ -1643,10 +1643,29 @@
     ch.calc = ch.calc || [];
     ch.calc.push({ id: "t_calc_extra_" + ch.id, type: "计算题", subtype: "计算", q: ex.q, a: ex.a, kps: ex.kps, kp: null, knowledge: ex.a, src: "老师PPT章节测试补充" });
   }
+  var BC_TEACHER_MCQ_OVERRIDE = {
+    "t-intro": [
+      {id:"t-intro_ch_mcq_1",q:"生物化学的核心研究内容是（　）",o:["A. 生命现象的化学本质","B. 仅有机小分子","C. 仅遗传信息传递","D. 仅酶促动力学"],a:"A",e:"生物化学是用化学的理论和方法研究生命现象的科学，涵盖生物分子结构、代谢和遗传信息。"},
+      {id:"t-intro_ch_mcq_2",q:"生物化学发展三阶段的正确顺序是（　）",o:["A. 动态→静态→分子","B. 静态→动态→分子","C. 分子→静态→动态","D. 静态→分子→动态"],a:"B",e:"生物化学发展顺序为静态生化→动态生化→分子生物学。"},
+      {id:"t-intro_ch_mcq_3",q:"我国1965年首次人工合成的活性蛋白质是（　）",o:["A. 牛胰核糖核酸酶","B. 肌红蛋白","C. 结晶牛胰岛素","D. 血红蛋白"],a:"C",e:"1965年我国科学家首次人工合成结晶牛胰岛素。"},
+      {id:"t-intro_ch_mcq_4",q:"Avery转化实验中破坏转化活性的是（　）",o:["A. 蛋白酶","B. RNA酶","C. 淀粉酶","D. DNA酶"],a:"D",e:"DNA酶破坏DNA后转化活性消失，证明DNA是转化因子。"},
+      {id:"t-intro_ch_mcq_5",q:"Hershey-Chase实验中32P和35S的结果是（　）",o:["A. 32P入菌/35S留外壳","B. 35S入菌/32P留外壳","C. 两者均入菌","D. 两者均留外壳"],a:"A",e:"32P标记DNA进入细菌，35S标记蛋白质留在外壳，证明DNA是遗传物质。"},
+      {id:"t-intro_ch_mcq_6",q:"关于DNA双螺旋，错误的是（　）",o:["A. 两条链反向平行","B. 右手双螺旋","C. 碱基互补配对","D. 两条链同向平行"],a:"D",e:"DNA双螺旋两条链反向平行，不是同向平行。"},
+      {id:"t-intro_ch_mcq_7",q:"关于中心法则和序列假说，正确的是（　）",o:["A. 蛋白质可反向合成DNA","B. 核酸序列决定蛋白序列","C. 仅DNA→RNA→蛋白无例外","D. 蛋白质是遗传模板"],a:"B",e:"序列假说认为核酸的碱基序列决定蛋白质的氨基酸序列。"},
+      {id:"t-intro_ch_mcq_8",q:"某样品蛋白氮10 g，按平均含氮16%估算蛋白质量约为（　）",o:["A. 16 g","B. 60 g","C. 62.5 g","D. 6.25 g"],a:"C",e:"蛋白质含量=蛋白氮/16%=10/0.16=62.5 g。"},
+      {id:"t-intro_ch_mcq_9",q:"下列不属于按分子形状分类的是（　）",o:["A. 球状蛋白质","B. 纤维状蛋白质","C. 膜蛋白","D. 简单蛋白质"],a:"D",e:"按形状分为球状、纤维状和膜蛋白；简单蛋白质是按组成分类。"},
+      {id:"t-intro_ch_mcq_10",q:"关于Mb与Hb，叙述正确的是（　）",o:["A. Mb四聚体/Hb单链","B. Mb单链153aa/Hb四聚体","C. 两者均四聚体","D. Mb运氧/Hb储氧"],a:"B",e:"Mb为单链153个氨基酸，Hb为α2β2四聚体。"},
+      {id:"t-intro_ch_mcq_11",q:"生物化学研究内容主要包括（　）",o:["A. 结构/代谢/遗传信息","B. 仅糖脂维生素","C. 仅蛋白与酶","D. 仅DNA/RNA复制"],a:"A",e:"生物化学主要研究生物分子结构、代谢与能量转换、遗传信息传递。"},
+      {id:"t-intro_add_mcq_2",q:"下列不属于蛋白质主要功能的是（　）",o:["A. 催化反应","B. 运输物质","C. 储存遗传信息","D. 免疫防御"],a:"C",e:"遗传信息主要由核酸储存；蛋白质功能包括催化、运输和免疫等。"}
+    ]
+  };
   function ensureTeacherExamStyle(ch) {
     if (!ch || String(ch.id || "").indexOf("t-") !== 0 || ch.__examStyled) return; ch.__examStyled = true;
     var arr = ch.mcq || [], target = 0;
-    arr.forEach(function (q) {
+    var ovm = BC_TEACHER_MCQ_OVERRIDE[ch.id];
+    if (ovm) {
+      arr.forEach(function (q) { ovm.forEach(function (r) { if (r.id === q.id) Object.assign(q, r); }); });
+    } else arr.forEach(function (q) {
       if (!q || !q.o || q.o.length < 2) return;
       var mi = String(q.a || "").trim().toUpperCase().charCodeAt(0) - 65; if (mi < 0 || mi >= q.o.length) return;
       var texts = q.o.map(function (x) { return String(x).replace(/^[A-D][.、．]\s*/, ""); });
