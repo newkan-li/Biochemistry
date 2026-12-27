@@ -550,7 +550,7 @@
   function appendPdfReq(box, q) {
     if (!box || !q || !q.pdfReq) return;
     var d = el("div", "pdfreq");
-    d.innerHTML = "<b>📄 PDF原要求：</b>" + esc(q.pdfReq);
+    d.innerHTML = "<b>📄 PDF原文字要求：</b>" + esc(q.pdfReq);
     box.appendChild(d);
   }
   function renderMCQ(cid, q, idx) {
@@ -2009,6 +2009,13 @@
     html += '</div><p class="hint" style="margin-top:8px">点任一行可跳到该题；状态按最近一次作答统计。未做题显示“未做”。</p>';
     host.innerHTML = html;
   }
+  function renderPdfOriginal(ch) {
+    if (!ch || !ch.pdfOriginal) return null;
+    var sec = el("section", "pdf-orig"); sec.id = "pdf-original";
+    sec.appendChild(el("h2", "", "📄 PDF原文字（老师知识要点原文）"));
+    var pre = el("pre", "pdf-orig-text", ch.pdfOriginal); sec.appendChild(pre);
+    return sec;
+  }
   function renderChapterTest(cid, ch) {
     ensureTeacherExamStyle(ch); ensureTeacherCalc(ch);
     var counts = { mcq: (ch.mcq || []).length, judge: (ch.judge || []).length, fill: (ch.fill || []).length, short: (ch.short || []).length, calc: (ch.calc || []).length, term: (ch.term || []).length };
@@ -2770,6 +2777,8 @@
       main.appendChild(sec);
     });
 
+    var pdfOrig = renderPdfOriginal(ch);
+    if (pdfOrig) main.appendChild(pdfOrig);
     var chapterTest = renderChapterTest(cid, ch);
     if (chapterTest) main.appendChild(chapterTest);
     var bankSec = renderChapterBank(cid, ch); if (bankSec) main.appendChild(bankSec);
@@ -3842,6 +3851,8 @@
     head.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b style="font-size:17px">📝 ' + esc(m.title) + ' · 老师PPT章节测试</b><div class="hint" style="margin-top:3px">' + esc(m.sub2 || "") + '｜做题记录、知识点掌握度与错题本和章节页同步</div></div><a class="navbtn" href="ppt-tests.html" style="width:auto;margin:0;text-decoration:none;display:inline-block">← 返回PPT章节列表</a></div>';
     host.appendChild(head);
     var ch = window.CHAPTERS[cid];
+    var pdfOrig = renderPdfOriginal(ch);
+    if (pdfOrig) host.appendChild(pdfOrig);
     var sec = renderChapterTest(cid, ch);
     if (sec) {
       var d = sec.querySelector("details.test-wrap"); if (d) d.open = true;
