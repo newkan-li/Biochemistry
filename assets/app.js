@@ -3469,23 +3469,34 @@
       c.appendChild(a); host.appendChild(c);
     });
   }
+  var PPT_CATS = [["绪论与分子基础", ["t-intro"]], ["蛋白质", ["t-aa", "t-primary", "t-struct1", "t-struct2", "t-struct_review", "t-protein_props"]], ["酶", ["t-enzyme_intro", "t-enzyme_kinetics", "t-enzyme_mech", "t-enzyme_reg", "t-ribozyme"]], ["核酸", ["t-nucleic_intro", "t-nucleic_struct", "t-nucleic_props", "t-nucleic_methods"]], ["维生素和辅酶", ["t-vitamins"]], ["复习", ["t-review12"]]];
   function renderPPTTestPage() {
     var host = document.getElementById("pptHost"); if (!host) return;
     host.innerHTML = "";
     var cid = ""; try { cid = new URLSearchParams(location.search).get("ch") || ""; } catch (e) { }
     if (!cid || !window.CHAPTERS || !window.CHAPTERS[cid]) {
-      host.innerHTML = '<div class="statsbox"><b>选择老师PPT教程对应章节，直接做本章章节测试</b><div class="hint" style="margin-top:4px">包含本章章节测试题目、解析、做题记录、知识点掌握度与错题本；记录与老师PPT教程章节页同步。</div></div>';
-      var grid = el("div", ""); grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px";
-      pptTeacherChapters().forEach(function (m) {
-        var ch = window.CHAPTERS[m.id], pr = pptTeacherProgress(m.id, ch), wrong = wrongList(m.id).length;
-        var a = el("a", "navbtn", "进入本章PPT测试 →");
-        a.href = "ppt-tests.html?ch=" + encodeURIComponent(m.id);
-        a.style.cssText = "width:auto;margin:6px 0 0;font-size:13px;padding:6px 11px;text-decoration:none;display:inline-block";
-        var c = el("div", "statsbox"); c.style.cssText = "padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:5px";
-        c.innerHTML = '<b style="font-size:15px">' + esc(m.title) + '</b><div class="hint">' + esc(m.sub2 || "") + '</div><div class="hint">' + pr.total + ' 题 · 已做 ' + pr.done + ' · 正确率 ' + (pr.rate == null ? "—" : pr.rate + "%") + ' · 错题 ' + wrong + ' 题</div>';
-        c.appendChild(a); grid.appendChild(c);
+      host.innerHTML = '<div class="statsbox"><b>选择老师PPT教程对应章节，直接做本章章节测试</b><div class="hint" style="margin-top:4px">按蛋白质、酶、核酸、维生素等分类；包含题目、解析、做题记录、知识点掌握度与错题本；记录与老师PPT教程章节页同步。</div></div>';
+      var used = {};
+      PPT_CATS.forEach(function (cat) {
+        var ms = cat[1].map(function (id) { used[id] = 1; var m = null; pptTeacherChapters().forEach(function (x) { if (x.id === id) m = x; }); return m; }).filter(Boolean);
+        if (!ms.length) return;
+        var sec = el("div", "statsbox"); sec.style.cssText = "margin-top:10px";
+        var h = el("h3", "", cat[0]); h.style.cssText = "margin:0 0 8px;color:#1f5c8b"; sec.appendChild(h);
+        var grid = el("div", ""); grid.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px";
+        ms.forEach(function (m) {
+          var ch = window.CHAPTERS[m.id], pr = pptTeacherProgress(m.id, ch), wrong = wrongList(m.id).length;
+          var a = el("a", "navbtn", "进入本章PPT测试 →");
+          a.href = "ppt-tests.html?ch=" + encodeURIComponent(m.id);
+          a.style.cssText = "width:auto;margin:6px 0 0;font-size:13px;padding:6px 11px;text-decoration:none;display:inline-block";
+          var c = el("div", "statsbox"); c.style.cssText = "padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:5px";
+          c.innerHTML = '<b style="font-size:15px">' + esc(m.title) + '</b><div class="hint">' + esc(m.sub2 || "") + '</div><div class="hint">' + pr.total + ' 题 · 已做 ' + pr.done + ' · 正确率 ' + (pr.rate == null ? "—" : pr.rate + "%") + ' · 错题 ' + wrong + ' 题</div>';
+          c.appendChild(a); grid.appendChild(c);
+        });
+        sec.appendChild(grid); host.appendChild(sec);
       });
-      host.appendChild(grid); return;
+      var rest = pptTeacherChapters().filter(function (m) { return !used[m.id]; });
+      if (rest.length) { var sec2 = el("div", "statsbox"); sec2.style.cssText = "margin-top:10px"; sec2.appendChild(el("h3", "", "其他")); var g2 = el("div", ""); g2.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px"; rest.forEach(function (m) { var a = el("a", "navbtn", m.title); a.href = "ppt-tests.html?ch=" + encodeURIComponent(m.id); a.style.cssText = "width:auto;font-size:13px;padding:7px 10px;text-decoration:none"; g2.appendChild(a); }); sec2.appendChild(g2); host.appendChild(sec2); }
+      return;
     }
     var m = null; (window.MANIFEST || []).forEach(function (x) { if (x.id === cid) m = x; });
     if (!m) m = { id: cid, title: cid, sub2: "" };
